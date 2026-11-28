@@ -29,6 +29,7 @@ Kaggle やデータサイエンスコンペに関連する書籍と、関連書�
 | [The Kaggle Book: 2nd Edition](https://www.amazon.com/dp/B0FDFXR8N9) | 英語 | 2025 年 12 月 |
 | [Kaggleのチュートリアル第7版](https://www.amazon.co.jp/dp/B0H71K7BSS) | 『Kaggleのチュートリアル第6版』の改訂版 | 2026 年 7 月 |
 | [イラストで学ぶ 自然言語処理 大規模言語モデルへの最短コース](https://www.hanmoto.com/bd/isbn/9784065447208) | 李凌寒 著（講談社）。Transformer から Mixture of Experts、マルチモーダル LLM、分散学習、評価と安全性までを図と Python 演習で扱う入門書 | 2026 年 10 月 |
+| [AHC入門 ―見て、考えて、改善するAtCoder Heuristic Contest](https://gihyo.jp/book/2026/978-4-297-16085-2) | 青木栄太 著、AtCoder株式会社 監修（技術評論社）。複雑なアルゴリズムを使わない段階から始め、考察と実装の改善ループを回してスコアを伸ばす手順を学ぶ AtCoder Heuristic Contest 入門書 | 2026 年 12 月 |
 
 ## 書籍に関する記事
 
