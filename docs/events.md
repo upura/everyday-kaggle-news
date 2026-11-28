@@ -63,6 +63,7 @@ https://kaggle-friends.connpass.com/
 https://kansaikaggler.connpass.com/
 
 - [関西Kaggler会 交流会 in Osaka 2026#2](https://kansaikaggler.connpass.com/event/398749/)
+    - [関西Kaggler会 交流会 2026#2に行ってきた！](https://zenn.dev/gatechnologies/articles/dfd3ee69752a29): コンペ運営と参加の裏側や生成 AI 活用に関する LT、懇親会の雰囲気、コミュニティの特徴を紹介する参加録。
 - [関西Kaggler会 交流会 in Osaka 2026#1](https://kansaikaggler.connpass.com/event/375733/)
     - [「関西Kaggler会 交流会 2026#1」 に行ってきた！](https://zenn.dev/gatechnologies/articles/3df2a1bdf6be2c): 発表内容を紹介する参加録。
 - [関西Kaggler会 交流会 in Osaka 2025#3](https://kansaikaggler.connpass.com/event/360825/)
