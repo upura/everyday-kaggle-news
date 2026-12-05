@@ -12,7 +12,7 @@ Claude Code などの LLM エージェントを道具としてコンペ作業に
 - 「方針決定と採否の判定は人間、実装と確認はエージェント」という役割分担が定着しつつある（[AI エージェント時代の取り組み方](https://speakerdeck.com/takanao/ai-ejento-jidai-kaggle-ni-dou-torikumu-ka)）。
 - 実験結果をリポジトリと指示ファイルに集約すればコンテキスト切れの後も引き継げるため、ローカル GPU 1 枚とスマートフォンからの指示だけで金メダルを獲得した事例もある（[生成 AI にどこまで任せられるか](https://speakerdeck.com/k951286/ima-seisei-ai-ni-kaggle-o-doko-made-makaserareru-ka-rogii-konpe-deno-susumekata-to-tips)）。
 - エージェントへの依存度が高まるほど、有望な仮説の早すぎる棄却や探索の行き詰まりを防ぐ人間の判定基準が重要になり、肥大化した構成を定期的に簡潔へ戻す整理も欠かせない。
-- Claude Code のほか Cursor、Manus AI、Cline、Devin などの比較検証や、過去コンペの上位解法を調査・要約させる用途、skills / agents 設定の共有も進んでいる。
+- Claude Code のほか Cursor、Manus AI、Cline、Devin などの比較検証や、過去コンペの上位解法を調査して要約させる用途、skills と agents 設定の共有が進んでおり、複数の役割を組み合わせた開発チームとして運用する実践事例も出てきた（[Agent を開発チームとして回す体制づくり](https://qiita.com/yuitomo/items/8d19970914996b62ea80)）。
 - エージェントとの協働には実験の再現性と記録が前提になる（[実験管理](./experiment-management.md)）。エージェントの自律性を測る MLE-Bench やノートブックのクラッシュを集めた JunoBench など、評価基盤の整備も進んでいる。
 - エージェントそのものを提出・評価するコンペは[エージェント対戦コンペ](./agent-competition.md)を参照。
 
@@ -20,6 +20,7 @@ Claude Code などの LLM エージェントを道具としてコンペ作業に
 
 ### ツール活用・協働の設計
 
+- [【Kaggle × Claude Code】Agentを開発チームとして回す：人間が課題に集中するための体制づくり](https://qiita.com/yuitomo/items/8d19970914996b62ea80): Claude Code を開発チームのように運用してコンペを進める体制づくりの解説記事。役割設計とルール整備により、人間が課題設定と本質的な検討に集中するための実践ノウハウをまとめている。
 - [AIエージェント時代、Kaggleにどう取り組むか](https://speakerdeck.com/takanao/ai-ejento-jidai-kaggle-ni-dou-torikumu-ka): AI エージェント時代の Kaggle への取り組み方について、人間とツールの役割分担などの指針を整理した発表資料。
 - [コーディングエージェント時代のKaggle──人間の役割がより本質へ](https://note.com/currypurin/n/n93de6df91535): 実装の壁が下がったぶん人間の仕事が前段に移ったと論じる記事。学習コードの作成、EDA、実験実行と結果のレポート化は任せ、次にどの実験を優先するかは自分で決める、という役割分担を具体例で述べている。
 - [Agent時代のKaggleで、人間は何を見るべきか (関西kaggler会 2026.5.22)](https://speakerdeck.com/chihironakayama/agentshi-dai-nokagglede-ren-jian-hahe-wojian-rubekika-guan-xi-kagglerhui-2026-dot-5-22): エージェントによるコーディングが普及した時代の Kaggle の変化と人間の役割を論じる発表資料。
