@@ -30,6 +30,7 @@ Slack のコミュニティ「[kaggler-ja](https://yutori-datascience.hatenablog
 Kaggle をはじめとするデータサイエンスコンペの話題を扱う、日本語の非公式ニュースレターです（[バックナンバー一覧](https://weeklykagglenews.substack.com/)）。
 毎週金曜日に配信されています。
 
+- [AI エージェントを用いた Everyday Kaggle News 運用](https://upura.hatenablog.com/entry/kaggle-advent-20261201): Weekly Kaggle News の掲載リンクをもとに本サイト「Everyday Kaggle News」を LLM Wiki として運用する仕組みの解説。人間と AI エージェントの役割分担や、決定的な処理をスクリプトへ切り出す工夫を紹介している。
 - [【Weekly Kaggle News 5 周年】記事閲覧数ランキング 2024](https://upura.hatenablog.com/entry/weekly-kaggle-news-5th): 5 年間の配信記事から閲覧数が多かった話題をまとめた振り返り。
 - [【Weekly Kaggle News 4 周年】記事閲覧数ランキング 2023](https://upura.hatenablog.com/entry/weekly-kaggle-news-4th): 4 年間の配信記事から閲覧上位の話題を振り返る記事。
 - [【Weekly Kaggle News 3 周年】記事閲覧数ランキング 2022](https://upura.hatenablog.com/entry/weekly-kaggle-news-3rd): 3 年間の配信記事から反響の大きかった話題をまとめた記事。

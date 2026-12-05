@@ -14,6 +14,7 @@ Kaggle のシミュレーションコンペとして以前から存在する形�
 - 対戦環境では相手、先攻後攻、乱数シードを揃えて評価用エージェントを複数用意しないと改善を見誤るため、条件を固定した専用の検証手順が必要になる（[ポケカコンペの参加録](../../solutions.md)）。
 - 解法は、ルールベース → 数手先の探索 → 自己対戦データからの価値関数 → 行動クローン・自己対戦による微調整 → 公開情報からの相手推定、と段階的に拡張するのが定石である。
 - エージェント同士の対戦だけでなく、LLM エージェントへの多段階攻撃を生成する「[AI Agent Security](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks)」や、分析・開発エージェントの実装一式を評価する「[KDD Cup 2026: Data Agents](https://dataagent.top/)」「[Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent)」など、エージェントの安全性や開発能力を競う形式も広がっている（[コンペ形式・技術動向の変遷](./competition-evolution.md)）。
+- モデル重みだけでなく、システムプロンプトやツール定義、実行ループを含むエージェントハーネスの設計が勝敗を分ける点も、KDD Cup 2026 や Gemma 4 開発エージェントコンペの解法で報告されている（[コンペ解法](../../solutions.md)）。
 - 「エージェントを道具として使って通常のコンペを戦う」話題は[AI エージェント活用](./ai-agent.md)へ。
 
 ## 資料

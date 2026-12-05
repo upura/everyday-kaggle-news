@@ -384,6 +384,31 @@
 
 </div>
 
+<div class="competition-entry" markdown="1" data-year="2026" data-datatype="other" data-platform="other">
+<h3>KDD Cup 2026: Data Agents for Complex Data Analysis</h3>
+<span class="badge badge-year">2026</span> <span class="badge badge-datatype">Other</span> <span class="badge badge-platform">その他</span>
+
+- [KDD Cup 2026優勝解法から学ぶHarness Engineering](https://zenn.dev/mkj/articles/34588a38d591ee): データ束から質問の根拠を自律的に探索して回答する KDD Cup 2026 の優勝解法を紹介し、エージェントのハーネス設計に関する知見をまとめた記事。
+
+</div>
+
+<div class="competition-entry" markdown="1" data-year="2026" data-datatype="other" data-platform="kaggle">
+<h3><a href="https://www.kaggle.com/competitions/data-science-osaka-autumn-2026/overview">Data Science Osaka Autumn 2026</a></h3>
+<span class="badge badge-year">2026</span> <span class="badge badge-datatype">Other</span> <span class="badge badge-platform">Kaggle</span>
+
+- [dsoa2026 クレーンゲームコンペ参加報告🔥](https://speakerdeck.com/sugupoko/dsoa2026-v2-10): 関西のコミュニティコンペ「Data Science Osaka Autumn 2026」の参加報告資料。VLA 等によるクレーンゲーム操作タスクの概要、取り組み内容、工夫点をまとめている。
+
+</div>
+
+<div class="competition-entry" markdown="1" data-year="2026" data-datatype="text" data-platform="kaggle">
+<h3><a href="https://www.kaggle.com/competitions/gemma-4-developer-agent">Google - The Gemma 4 Developer Agent Competition</a></h3>
+<span class="badge badge-year">2026</span> <span class="badge badge-datatype">Text/NLP</span> <span class="badge badge-platform">Kaggle</span>
+
+- [Kaggleコンペ紹介：Google - The Gemma 4 Developer Agent Competition](https://zenn.dev/rktm/articles/bc8bcc604d431c): Gemma 4 を事後学習して自律型コーディングエージェントの課題解決能力を競うコンペについて、概要、評価方法、取り組みのポイントを解説する記事。
+- [正攻法の3,531位から読む、Gemma 4コンペ1位のWriteup](https://qiita.com/koheip/items/02448ca4b96eebda3bea): 自身の正攻法での試行錯誤（3,531 位）と 1 位解法の要点を対比して読み解く参加記。
+
+</div>
+
 <div class="competition-entry" markdown="1" data-year="2025" data-datatype="image" data-platform="kaggle">
 <h3><a href="https://www.kaggle.com/competitions/image-matching-challenge-2025">Image Matching Challenge 2025</a></h3>
 <span class="badge badge-year">2025</span> <span class="badge badge-datatype">Image</span> <span class="badge badge-platform">Kaggle</span>
