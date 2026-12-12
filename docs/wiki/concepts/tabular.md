@@ -12,7 +12,7 @@
 - データ処理基盤は pandas から Polars への移行が進んでおり、`pl.Expr` で変換処理を宣言的に管理する設計や cuDF・Polars on GPU による高速化も選択肢に加わっている。
 - 特徴量エンジニアリングの基本技法である Target Encoding は、スムージングや p 値ベースの改良、GPU（cuML）実装など継続的に改善されている。
 - 「深層学習 vs 決定木」は長年の論争テーマで、中規模の実データでは決定木系が依然優位という報告が多い（[深層学習VS決定木：テーブルデータ分析の未来](https://voice.pkshatech.com/n/n2f125daeb9da)）。
-- 近年は対立構図ではなく、GBDT 的なアンサンブルを NN で再現する TabM や、ゼロショット表データ基盤モデル（TabPFN、[TabFM](https://arxiv.org/abs/2609.37959)、[NVIDIA Kumo Tabular](https://huggingface.co/blog/nvidia/kumo-tabular)）、さらに基盤モデルの前処理を LLM エージェントで改善する [TabFM-Auto](https://arxiv.org/abs/2609.37989) などの選択肢が広がっている。リレーショナルテーブル対応や大規模データへのスケーリングを強化した TabPFN-4 でも、複数のコンペデータで GBDT との精度や推論時間の使い分けが検証されている。
+- 近年は対立構図ではなく、GBDT 的なアンサンブルを NN で再現する TabM や、ゼロショット表データ基盤モデル（TabPFN、[TabFM](https://arxiv.org/abs/2609.37959)、[NVIDIA Kumo Tabular](https://huggingface.co/blog/nvidia/kumo-tabular)）、さらに基盤モデルの前処理を LLM エージェントで改善する [TabFM-Auto](https://arxiv.org/abs/2609.37989) などの選択肢が広がっている。リレーショナルテーブル対応や大規模データへのスケーリングを強化した TabPFN-4 でも、複数のコンペデータで GBDT との精度や推論時間の使い分けが検証されており、TabPFN-4 を基盤に特徴量生成や検証の制御を組み込んで自律的にモデルを構築する Claude Code プラグイン（[Autofit](https://github.com/PriorLabs/autofit)）も登場している。
 - バリデーション設計とリーク防止は[性能評価と検証](./evaluation-validation.md)を参照。
 
 ## 資料
@@ -104,6 +104,7 @@
 
 ### 表データ向けNN・基盤モデル・AutoML
 
+- [Autofit](https://github.com/PriorLabs/autofit): TabPFN 開発元の Prior Labs と Psi 氏らが開発した Claude Code 用プラグイン。TabPFN-4 を基盤に特徴量エンジニアリング、交差検証、アンサンブルの反復をリークや過学習を抑える制御付きで自律実行する。
 - [Introducing TabPFN-4](https://priorlabs.ai/blog-posts/tabpfn-4): 表データ基盤モデル TabPFN-4 およびリレーショナルテーブル対応版 TabPFN-Rel の公式発表記事。スケーリングや処理速度の改善、大規模データへの対応強化を紹介している。
 - [Kaggleコミュニティコンペ17件で徹底検証：TabPFN-4とTabPFN-Relの実力と限界](https://forge.coreweave.com/wandb/wandb-japan/tabpfn4-kaggle-benchmark-20261202/reports/Kaggle-17-TabPFN-4-TabPFN-Rel---VmlldzoxODM5NzEzOQ): TabPFN-4 と TabPFN-Rel を Kaggle コミュニティコンペ 17 件で検証したベンチマークレポート。従来版や LightGBM との精度比較に加え、データ規模、実行時間、GPU 要件の面から強みと限界を整理している。
 - [TabPFN-4はLightGBMより当たる？ 赤ワインから10万件の市民相談まで試してみた](https://currypurin.substack.com/p/tabpfn-4lightgbm-10): TabPFN-4 と LightGBM を小規模データから 10 万件規模の実データまで複数タスクで比較検証した記事。精度、推論時間、実用上の使い分けをまとめている。

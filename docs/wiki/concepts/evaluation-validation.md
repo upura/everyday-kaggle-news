@@ -12,7 +12,7 @@
 - K-fold の分割数も慣習ではなく効用最大化を基準に決定する議論が出ている（[Determining the K in K-fold cross-validation](https://arxiv.org/abs/2511.12698)）。
 - 時系列データでは時間分割のバリデーションが必須（[時系列予測コンペ](./time-series.md)）。
 - 評価の対象はコンペ参加だけでなくベンチマーク構築にも広がっている。Kaggle 自体も「Kaggle Benchmarks」（文書抽出の [ExtractBench](https://www.kaggle.com/benchmarks/llamaindex-org/extractbench-leaderboard) など）やモデル対戦の「Game Arena」を展開し、フロンティアモデルの評価基盤へと機能を広げている（[エージェント対戦コンペ](./agent-competition.md)）。
-- AI ベンチマーク評価の信頼性と標準化を議論するサミット（[Bench Summit](https://rsvp.withgoogle.com/events/bench-summit-by-kaggle?pli=1)）の開催など、業界全体の評価規範作りにも関与している。
+- AI ベンチマーク評価の信頼性と標準化を議論するサミット（[Bench Summit](https://rsvp.withgoogle.com/events/bench-summit-by-kaggle?pli=1)）や AI 評価のオンライン集中講座（[5-Day AI Evaluation Intensive Course with Google](https://www.kaggle.com/competitions/5-day-ai-evaluation-intensive-course-with-google)）の開講など、評価規範の形成と手法の普及にも関与している。
 - 信頼できる CV が作れたら、あとは CV を信じて[実験を回す](./experiment-management.md)のが定跡。
 
 ## 資料

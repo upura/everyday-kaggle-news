@@ -362,6 +362,7 @@
 - [【Kaggle】ポケカコンペ振り返り(455th/6807th)🥉](https://zenn.dev/nwn/articles/a21aba4208e601): 455 位・銅メダルの解法。上位リプレイの行動を LightGBM のランク学習（盤面と行動候補の計 6,151 特徴量）で模倣する行動クローンに終盤の詰め探索を組み合わせた構成で、特徴量設計や 2 デッキ目の実装をコーディングエージェントに委ねて終盤 1 週間で仕上げた過程を記録している。
 - [PTCG AI Battle Challenge Simulation振り返り＆反省](https://zenn.dev/ryyy_my/articles/d35d4c655c63f2): 銅メダルを獲得した解法と振り返り。コンペ概要や反省点をまとめている。
 - [Kaggle Pokémon TCG AI Battle Challenge ポケカコンペ振り返りーメダルなし](https://zenn.dev/fusic/articles/4b6e8eb23c0363): メダルには届かなかった参加録。手作りルールから探索、勝率を予測する価値関数、上位エージェントの行動クローン、PPO による自己対戦、相手デッキのベイズ推定へと段階的に積み上げた過程と、対戦相手・先攻後攻・乱数種を分けて評価しないと改善を見誤るという検証面の教訓を記録している。
+- [Kaggleポケカコンペ振り返り](https://tech.asken.inc/entry/20261211): Codex や Claude Code などのコーディングエージェントを活用し、隙間時間で対戦 AI コンペに挑戦した取り組みと感想の振り返り記事。
 
 </div>
 
@@ -381,6 +382,7 @@
 - [Kaggle 膝コンペ振り返り & 上位解法まとめ \| RSNA Knee Abnormality Detection](https://zenn.dev/ca_kagglers/articles/kaggle-rsna-knee): 膝の MRI 画像から靭帯の断裂や骨折など 12 種類の所見の有無を予測するコンペの振り返りと上位入賞チームのアプローチまとめ。
 - [【Kaggle ソロ銀】正解 58 件の膝 MRI を、読影レポートを LLM に読ませたラベルで解く ― RSNA Knee Abnormality Detection 67 位の解法](https://qiita.com/doingformyself/items/b8b6d07532c6cc98a057): 67 位・銀メダルのソロ解法。正解ラベルが極めて少ない設定に対し、読影レポートを LLM に処理させて生成した疑似ラベルを活用したアプローチを解説している。
 - [Kaggle RSNA 膝MRIコンペで銅メダル：やって良かったこと・やらなきゃ良かったこと](https://zenn.dev/hazy_viper/articles/rsna-knee-2026-bronze): 膝 MRI 画像から異常を検出するコンペの銅メダル解法。解剖区画のクロップやスライス順の統一といったデータ前処理、CV 設計、LLM を用いた学習ラベルの質の影響などを振り返っている。
+- [金と銀最上位の間に感じた、壁にしては薄すぎるし膜にしては厚すぎる何か＠RSNA2026](https://qiita.com/SkakaoChan/items/f93968463258da3d0203): マルチモーダルな膝 MRI 画像から異常を検出するコンペで金メダルを獲得し、あわせて Kaggle Master に到達した振り返り記事。銀メダル圏との差を分けた試行錯誤や気づきを綴っている。
 
 </div>
 
@@ -406,6 +408,7 @@
 
 - [Kaggleコンペ紹介：Google - The Gemma 4 Developer Agent Competition](https://zenn.dev/rktm/articles/bc8bcc604d431c): Gemma 4 を事後学習して自律型コーディングエージェントの課題解決能力を競うコンペについて、概要、評価方法、取り組みのポイントを解説する記事。
 - [正攻法の3,531位から読む、Gemma 4コンペ1位のWriteup](https://qiita.com/koheip/items/02448ca4b96eebda3bea): 自身の正攻法での試行錯誤（3,531 位）と 1 位解法の要点を対比して読み解く参加記。
+- [Gemma 4コンペ銀メダルの振り返り：合格したパッチは本当にバグを直したのか](https://zenn.dev/kentaro36/articles/kaggle-gemma4-silver-retrospective): 初参加の 2 人チームで公開 671 位から最終 176 位の銀メダルを獲得した振り返り記事。1 位チームが提起した「テストの合格は何の証拠になるか」という論点も検証、整理している。
 
 </div>
 

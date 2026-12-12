@@ -43,6 +43,7 @@ https://kaggle-friends.connpass.com/
 
 ## 関東 Kaggler 会
 
+- [第7回 関東Kaggler会](https://kanto-kaggler.connpass.com/event/415662/): 1 月 15 日開催のイベント告知。現地参加、発表、YouTube 視聴などの参加枠が募集されている。
 - [第 6 回 関東 Kaggler 会](https://kanto-kaggler.connpass.com/event/397753/)
     - [第6回 関東Kaggler会に参加してきました](https://nakakiiro.hateblo.jp/entry/2026/08/08/090000): 参加者視点の参加録。招待講演 4 件の内容と会場の雰囲気を紹介している。
     - [【第6回】関東Kaggler会の参加レポート](https://takaito0423.hatenablog.com/entry/2026/08/08/213952): 運営視点のレポート。会場・タイムテーブルや各発表のメモに加え、初参加者向けの案内も兼ねている。
@@ -104,6 +105,9 @@ https://kansaikaggler.connpass.com/
 
 ## その他
 
+- [5-Day AI Evaluation Intensive Course with Google](https://www.kaggle.com/competitions/5-day-ai-evaluation-intensive-course-with-google): 1 月 25〜29 日に Kaggle 上で開講される 5 日間のオンライン講座。AI の評価手法を扱い、Claude Code や Antigravity などのツール利用を前提としている。
+- [Kaggler オープンハウス @ PFNオフィス](https://preferred-networks.connpass.com/event/410824/): 2026 年 11 月 27 日に Preferred Networks のオフィスで開催されたイベント。
+    - [Kaggler オープンハウス@PFN 当日スライド(2026-11-27)](https://speakerdeck.com/pfn/20261127_kaggler_open_house_pfn): Kaggriculture 優勝解法を含む複数の発表をまとめた当日資料。
 - [Bench Summit](https://rsvp.withgoogle.com/events/bench-summit-by-kaggle?pli=1): AI のベンチマーク評価の信頼性と標準化を議論する、Kaggle らが主催したサミット。録画は後日公式 YouTube チャンネルで配信される。
 - [Fields Model Day with AIMO Winners and Organisers: 21 July 2026](https://llmc.nii.ac.jp/topics/fields-model-day-with-aimo-winners-and-organisers-21-july-2026/): 2026 年 7 月 21 日に国立情報学研究所で開催された AI Mathematical Olympiad（AIMO）の報告会。主催者と上位入賞者が登壇し、国内の定理証明・AI4Math 研究の概況と併せて発表された。
 - [Kaggle x コーディングエージェント勉強会 - Kaggleのチュートリアル7版公開記念 -](https://www.youtube.com/watch?v=SqCnI-hpnzM): 『Kaggleのチュートリアル第7版』の公開記念に開催された勉強会の録画。コーディングエージェントの活用とエージェント時代の取り組み方をテーマに、発表とパネルディスカッションが行われた。

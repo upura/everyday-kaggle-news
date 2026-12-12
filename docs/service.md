@@ -25,6 +25,7 @@ Kaggle やデータサイエンスコンペに関連する周辺サービス、�
 
 ## コーディングエージェント向けプラグイン
 
+- [Autofit](https://github.com/PriorLabs/autofit): 表データ向け基盤モデル TabPFN-4 を活用し、特徴量生成や交差検証でのリーク、過学習を防ぐ制御を備えて予測モデルを自律的に構築する Claude Code 用プラグイン。
 - [NVIDIA Kaggle Plugin](https://github.com/NVIDIA/nvidia-kaggle): Kaggle の公開解法を収集するためのプラグイン。
 
 ## GitHub Actions
