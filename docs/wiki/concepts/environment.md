@@ -10,6 +10,7 @@ Kaggle Notebook の制約を超えたいときの選択肢を集めています�
 - Google Colaboratory は Pro/Pro+ やコンピューティングユニット制、TPU 提供、Google AI プランへの統合（[公式発表](https://developers.googleblog.com/colab-is-now-part-of-your-google-ai-plan/)）などで提供形態を広げ続ける一方、Python バージョンや利用規約の変更が度々発生するため追随が必要
 - Kaggle Notebook 自体も GPU 環境の改善が続いており、VS Code や Cursor など手元の IDE から接続して使う選択肢も増えている。
 - Kaggle Notebook のアクセラレータは世代交代で入れ替わっており、2026 年 9 月 15 日に P100 が提供終了して GPU は T4x2 に一本化され、R 言語サポートも終了が告知された（[GPU 一本化](https://www.kaggle.com/discussions/product-announcements/735239)、[R サポート終了](https://www.kaggle.com/discussions/product-announcements/751525)）。単一 GPU 前提のコードは、複数 GPU 構成や 1 基あたり 16 GB のメモリ制約を踏まえた見直しが要る。
+- AI ツールの普及によって GPU 需要が急増しており、Kaggle Notebook の無料提供枠でも実行待ち時間（キュー）の増加が課題となっている。Kaggle 側ではコミュニティ全体で提供枠を最大限活用できるよう対策を検討している（[Queue Times の公式報告](https://www.kaggle.com/discussions/product-feedback/766456)）。
 - パッケージ管理は rye・Poetry・uv などのツールや Docker を用いた再現性確保に関心が向かっている。NumPy 2.0 のようなメジャーアップデートでは既存コードとの互換性に注意が必要。
 - エディタ（VS Code）の設定や SSH 接続でのバックグラウンド実行を整えるだけでも、長時間の学習を止めずに作業しやすくなる。
 - 自宅の単一 GPU マシンでは Slurm などのジョブスケジューラを導入し、キューイングとコーディングエージェントからの非同期実行を両立させる工夫も見られる（[Slurm は Kaggle で役に立つ](https://zenn.dev/pomcho555/articles/c455d086ec47af)）。
@@ -71,6 +72,7 @@ Kaggle Notebook の制約を超えたいときの選択肢を集めています�
 
 ### Kaggle Notebook環境
 
+- [[Product update] Update on Queue Times](https://www.kaggle.com/discussions/product-feedback/766456): Kaggle Notebook の GPU 実行待ち時間が長くなっている原因と対応方針の公式報告。AI ツールの普及による GPU 需要の倍増を背景に、無料提供枠をコミュニティ全体で最大限活用するための対策を検討していると説明している。
 - [Sunsetting R in Kaggle Notebooks](https://www.kaggle.com/discussions/product-announcements/751525): R 言語の利用率低下に伴いサポートを終了し、Python 環境に注力することを告知した公式アナウンス。
 - [Sunsetting the NVIDIA Tesla P100 GPU on September 15, 2026](https://www.kaggle.com/discussions/product-announcements/735239): P100 の提供終了を告げる公式アナウンス。Google Cloud 側の提供終了と待ち行列の長さが理由で、以後は T4x2 に自動で切り替わる。
 - [Create a Remote LLM Server Using Kaggle Notebooks and Ollama](https://medium.com/data-science-collective/create-a-remote-llm-server-using-kaggle-notebooks-and-ollama-acb299ead1e5): Kaggle の計算環境で LLM 推論サーバを立てる方法のコード付き解説。
@@ -82,6 +84,7 @@ Kaggle Notebook の制約を超えたいときの選択肢を集めています�
 
 ### 開発ツール・パッケージ管理
 
+- [KagglerのためのSRE入門](https://zenn.dev/pomcho555/articles/dda506eb3b45e6): SRE と DevOps や MLOps との違い、オンコール実務、データサイエンスとの関わりに加え、Kaggle の提出処理や GPU・TPU キューが動く裏側の仕組みを解説した記事。
 - [深層学習ライブラリと量子化](https://techblog.goinc.jp/entry/2020/09/03/090000)
 - [Agentic Coding時代のデータ分析コンペの環境構築](https://yag.xyz/post/data_competition_setup/): AI エージェント前提のコンペ用ディレクトリ構成と取り組み方の紹介。
 - [NumPy 2.0⁠⁠、6/16にリリース](https://gihyo.jp/article/2024/05/numpy-2.0): 2006 年以来のメジャー更新となる NumPy 2.0 の紹介記事。

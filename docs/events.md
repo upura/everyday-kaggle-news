@@ -105,6 +105,7 @@ https://kansaikaggler.connpass.com/
 
 ## その他
 
+- [ポケモンカードゲームAIエージェントの開発コンテスト第二ラウンド配信](https://heroz.co.jp/release/2026/12/15-3/): Kaggle で第 1 ラウンドが行われた PTCG AI Battle Challenge ストラテジー部門の上位 8 チームによるトーナメント配信の発表。対戦の形勢判断を行う AI「Pokémon Trading Card Game Battle Scope（PBS）」の初導入も紹介されている。
 - [5-Day AI Evaluation Intensive Course with Google](https://www.kaggle.com/competitions/5-day-ai-evaluation-intensive-course-with-google): 1 月 25〜29 日に Kaggle 上で開講される 5 日間のオンライン講座。AI の評価手法を扱い、Claude Code や Antigravity などのツール利用を前提としている。
 - [Kaggler オープンハウス @ PFNオフィス](https://preferred-networks.connpass.com/event/410824/): 2026 年 11 月 27 日に Preferred Networks のオフィスで開催されたイベント。
     - [Kaggler オープンハウス@PFN 当日スライド(2026-11-27)](https://speakerdeck.com/pfn/20261127_kaggler_open_house_pfn): Kaggriculture 優勝解法を含む複数の発表をまとめた当日資料。
