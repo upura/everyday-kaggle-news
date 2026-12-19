@@ -6,6 +6,7 @@ timm などの公開モデルを前提に、いかに速く強いベースライ
 ## 押さえどころ
 
 - バックボーン選択には実証研究の知見が使える。NeurIPS 2023「Battle of the Backbones」のタスク横断評価では、ImageNet-21k 教師あり学習の ConvNeXt が最上位となった。中規模パラメータでは CNN が優位であり、ViT はモデルの大規模化に伴って精度が伸びる傾向を示した。画像分類で強いモデルは、物体検出やセグメンテーションでも強い傾向がある。
+- ベースライン作成やアイデア検証の段階では、最初から大型や最新世代のモデル（DINOv3、ConvNeXt V2 等）を狙うのではなく、軽量で実験サイクルを速く回せるモデルを優先し、timm の結果、Hugging Face Models、過去コンペ上位解法、公開コードを組み合わせて候補を絞る（[画像モデルのバックボーンを選ぶときに考えていること](https://zenn.dev/ca_kagglers/articles/image-backbone-selection)）。
 - 公開モデルは、「重みは固定したまま処理方法を変える」カスタマイズや、torch.compile や AMP による高速化でタスクに適応させる（[野生のモデルを飼い慣らす](https://zenn.dev/bilzard/articles/tame-the-wild-models)）。
 - ベースラインを構築してから反復改善を進める手順は、[イベント](../../events.md)掲載の「画像コンペでのベースラインモデルの育て方」などの発表資料が参考になる。
 - 音声コンペもスペクトログラムに変換して画像モデルを適用することが多く、画像認識の知見を活用できる（[音声コンペ](./audio.md)）。
@@ -26,6 +27,7 @@ timm などの公開モデルを前提に、いかに速く強いベースライ
 ### コンペの定跡
 
 - [画像モデルのバックボーンとして最初に何を選ぶべきか？](https://zenn.dev/prgckwb/articles/how-to-select-backbone): 論文「Battle of the Backbones」をもとにバックボーン選択の指針を整理した記事。
+- [画像モデルのバックボーンを選ぶときに考えていること](https://zenn.dev/ca_kagglers/articles/image-backbone-selection): 目的と段階に応じた画像バックボーン選定の指針を整理した記事。初期段階では軽量モデルで実験サイクルを優先し、timm の結果、Hugging Face Models、過去コンペ解法、公開コードを組み合わせて候補を絞り込む考え方を解説している。
 - [野生のモデルを飼い慣らす](https://zenn.dev/bilzard/articles/tame-the-wild-models): timm などの公開モデルをタスクに適応させるカスタマイズと高速化のテクニック集。
 - [Backboneとしてのtimm2025](https://speakerdeck.com/yu4u/backbonetositenotimm2025): timm の基本的な使い方と 2025 年時点のバックボーン事情をまとめた発表資料。
 - [実は強い 非ViTな画像認識モデル](https://speakerdeck.com/tattaka/shi-haqiang-i-fei-vitnahua-xiang-ren-shi-moderu)

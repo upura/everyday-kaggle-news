@@ -9,6 +9,7 @@ Kaggle の深層学習コンペで事実上の標準となっている PyTorch �
 - 学習や推論の高速化は実験回転数に直結する定番テーマである。DataLoader の設定、AMP 混合精度、量子化、プロファイリング（PyTorch Profiler）、分散学習（DDP や DeepSpeed）、TPU 活用（PyTorch/XLA）など確立された手法があり、解説記事やサーベイが繰り返し公開されている。
 - Optimizer は SGD から Adam、AdamW、RAdam へと系譜をたどり、近年は Muon など新しい手法も上位解法で使われ始めている。モデルの重みを混ぜ合わせる手法（Model soups や weight averaging アンサンブル）も継続的な研究テーマとなっている。
 - フレームワーク自体も進化を続けている。PyTorch 2.0 での torch.compile 導入をはじめ、PyTorch Lightning、Accelerate、timm、TorchMetrics など学習ループやモデル活用を定型化する周辺ライブラリの充実が、実装の生産性を支えている。
+- 一方、TensorFlow は v2.22 で開発リソースを重要なバグ修正と依存関係の更新に絞る方針を示し、新規の生成 AI 開発やエッジ向け推論では別フレームワークへの移行を推奨している（[What's new in TensorFlow 2.22](https://developers.googleblog.com/whats-new-in-tensorflow-222/)）。
 - 事前学習済みモデルの活用は[画像認識コンペ](./image-recognition.md)、Transformer 系の fine-tuning は[自然言語処理コンペ](./nlp-llm.md)を参照。
 
 ## 資料
@@ -70,6 +71,7 @@ Kaggle の深層学習コンペで事実上の標準となっている PyTorch �
 
 ### ライブラリ・フレームワーク・リリース情報
 
+- [What's new in TensorFlow 2.22](https://developers.googleblog.com/whats-new-in-tensorflow-222/): Python 3.14 や CUDA 13 への対応を含むリリース告知。あわせて今後の開発リソースを重要なバグ修正と依存関係の更新に絞り、新規の生成 AI 開発やエッジ向け推論では別フレームワークへの移行を推奨する方針が示された。
 - [PyTorch 2.0: Our next generation release](https://pytorch.org/blog/pytorch-2.0-release/): torch.compile を導入した PyTorch 2.0 の公式リリース告知。
 - [Introducing Keras 3.0](https://keras.io/keras_3/): JAX、TensorFlow、PyTorch をバックエンドに使える Keras 3.0 の公開告知。
 - [PyTorch 1.11 リリース](https://pytorch.org/blog/pytorch-1.11-released/): TorchData や functorch などの新機能が追加。
