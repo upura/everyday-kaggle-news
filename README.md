@@ -67,7 +67,7 @@
 
 直近の更新の抜粋です（全履歴は[操作ログ](./docs/wiki/log.md)）。
 
-- 2026-12-19: Weekly Kaggle News #366 を取り込み。[Kaggle Notebook の GPU 待ち時間報告と Kaggler 向け SRE 入門](./docs/wiki/concepts/environment.md)、[TensorFlow v2.22 リリースと方針転換](./docs/wiki/concepts/pytorch.md)、[PTCG AI Battle Challenge 公式サイト](./docs/wiki/concepts/agent-competition.md)、[同コンテスト第 2 ラウンド配信告知](./docs/events.md)、[画像モデルのバックボーン選定記事](./docs/wiki/concepts/image-recognition.md)を追加
+- 2026-12-19: Weekly Kaggle News #366 を取り込み。[Kaggle Notebook の GPU 待ち時間報告と Kaggler 向け SRE 入門](./docs/wiki/concepts/environment.md)、[TensorFlow v2.22 リリースと方針転換](./docs/wiki/concepts/pytorch.md)、[PTCG AI Battle Challenge 公式サイト](./docs/wiki/concepts/agent-competition.md)、[画像モデルのバックボーン選定記事](./docs/wiki/concepts/image-recognition.md)を追加
 - 2026-12-12: Weekly Kaggle News #365 を取り込み。[Autofit](./docs/wiki/concepts/tabular.md)（[サービス・ツール](./docs/service.md)にも掲載）、[第 7 回関東 Kaggler 会、PFN オープンハウス資料、AI 評価 5 日間講座](./docs/events.md)、[RSNA 膝 MRI 金メダル、Gemma 4 開発エージェント銀メダル、ポケカコンペの振り返り記事](./docs/solutions.md)を追加
 - 2026-12-05: Weekly Kaggle News #364 を取り込み。[Everyday Kaggle News 運用記事](./docs/recent.md)、[TabPFN-4 関連 3 件](./docs/wiki/concepts/tabular.md)、[Claude Code チーム運用記事](./docs/wiki/concepts/ai-agent.md)、[KDD Cup 2026 優勝解法解説、Data Science Osaka Autumn 2026 参加報告、Gemma 4 開発エージェントコンペ関連](./docs/solutions.md)を追加
 - 2026-11-28: Weekly Kaggle News #363 を取り込み。[『AHC入門』](./docs/books.md)、[関西 Kaggler 会 2026#2 参加録](./docs/events.md)、[Gemma 4 ファインチューニングガイド](./docs/wiki/concepts/nlp-llm-trends.md)を追加
