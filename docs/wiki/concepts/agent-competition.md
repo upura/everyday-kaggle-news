@@ -25,6 +25,7 @@ Kaggle のシミュレーションコンペとして以前から存在する形�
 - [Game Arena: Poker and Werewolf, and Gemini 3 tops chess](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/kaggle-game-arena-updates/): ポーカーや人狼ベンチマークの追加と、チェストーナメント結果の続報。
 - [Simulation Competitions(kaggle-cli ドキュメント)](https://github.com/Kaggle/kaggle-cli/blob/main/docs/simulation_competitions.md): エージェント提出や対戦評価の仕組みを解説した公式ドキュメント。
 - [The Pokémon Company - PTCG AI Battle Challenge Simulation](https://www.kaggle.com/competitions/pokemon-tcg-ai-battle): ポケモンカードゲームの対戦 AI を競う大型コンペ（Simulation Track）。
+- [Pokémon Trading Card Game AI Battle Challenge](https://ptcg-abc.pokemon.co.jp/): ポケモン、HEROZ、松尾研究所によるポケモンカードゲーム AI エージェント開発コンテストの公式サイト。シミュレーション部門とストラテジー部門の大会概要や第 2 ラウンドのトーナメント配信を案内している。
 - [AI Agent Security - Multi-Step Tool Attacks](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks): ツールを使う LLM エージェントへの多段階攻撃を設計するコンペ。予測値ではなく攻撃候補を生成するコードを提出する形式で、4,000 チーム超が参加した。
 - [Google - The Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent): Gemma 4 を自律型ソフトウェアエンジニアリングエージェントとして事後学習させるコンペ。モデル重み（LoRA アダプタ）だけでなく、システムプロンプト、ツール定義、エージェントハーネスの構成（agent.yaml）を一括で提出して実リポジトリの課題解決力を競う形式で、論文審査のみの [Paper Track](https://www.kaggle.com/competitions/gemma-4-developer-agent-paper) も併設されている。
 - [KDD Cup 2026: Data Agents for Complex Data Analysis](https://dataagent.top/): 表、文書、ログ、API、知識グラフが混在するデータ束と自然言語の問いを渡し、分析の段取りを自律的に組み立てさせる KDD Cup の公式サイト。評価は DataAgent-Bench のタスク群で行い、順位を競う Leaderboard Track とシステムの完成度や新規性を評価する Creative Track の 2 本立てになっている。
