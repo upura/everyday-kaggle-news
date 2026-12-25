@@ -62,14 +62,20 @@ def main():
         limit = int(sys.argv[sys.argv.index("--limit") + 1])
 
     urls = {}
+    target_files = [
+        os.path.join(ROOT, "README.md"),
+        os.path.join(ROOT, "CONTRIBUTING.md"),
+    ]
     for dirpath, _, files in os.walk(os.path.join(ROOT, "docs")):
         for f in files:
-            if not f.endswith(".md"):
-                continue
-            path = os.path.join(dirpath, f)
-            rel = os.path.relpath(path, ROOT)
-            for m in LINK_RE.finditer(open(path, encoding="utf-8").read()):
-                urls.setdefault(m.group(1), rel)
+            if f.endswith(".md"):
+                target_files.append(os.path.join(dirpath, f))
+    for path in sorted(target_files):
+        if not os.path.exists(path):
+            continue
+        rel = os.path.relpath(path, ROOT)
+        for m in LINK_RE.finditer(open(path, encoding="utf-8").read()):
+            urls.setdefault(m.group(1), rel)
 
     items = sorted(urls.items())
     if limit:

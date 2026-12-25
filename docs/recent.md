@@ -9,7 +9,7 @@ Kaggle 公式による主な情報発信元です。
 - Kaggle 登録メールアドレスへの配信
 - [X](https://x.com/kaggle): 公式発表や注目コンペの発信。
 - [Official Discord Server](https://www.kaggle.com/discussions/general/429933): Kaggle 公式 Discord サーバの案内。
-- [Threads](https://www.threads.net/@officialkaggle): 公式アカウントによる発信。
+- [Threads](https://www.threads.com/@officialkaggle): 公式アカウントによる発信。
 - [Product Announcements](https://www.kaggle.com/discussions/product-announcements?sort=published): プラットフォームの仕様変更や新機能の公式フォーラム。
 
 ## コンペの開催情報

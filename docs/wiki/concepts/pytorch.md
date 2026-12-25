@@ -43,7 +43,7 @@ Kaggle の深層学習コンペで事実上の標準となっている PyTorch �
 - [PyTorch公式「Performance Tuning Guide」の検証記事](https://mattari-benkyo-note.com/2021/04/27/pytorch-performance-tuning-guide-1-parameter-grad-none/): `parameter.grad = None` の効果などを検証する連載第 1 弾。
 - [NVIDIA GTC 2021のPyTorch関連セッションまとめ記事](https://medium.com/pytorch/nvidia-gtc-2021-hosts-over-50-pytorch-sessions-4312e9e8f3ee): 「PyTorch Performance Tuning Guide」など多数のセッションを紹介。
 - [PyTorchで大規模データセットを扱う「WebDataset」の紹介記事](https://cyberagent.ai/blog/research/14632/): TensorFlow の TFRecord に相当する仕組みの紹介。
-- [PyTorchでGPUの計算時間を計測する方法の紹介記事](https://mattari-benkyo-note.com/2021/03/21/pytorch-cuda-time-measurement/): 単純な time() 使用時の問題点も指摘。
+- [PyTorchでGPUの計算時間を計測する方法の紹介記事](https://mattari-benkyo-note.com/2021/03/21/pytorch-cuda-time-measurement/): 単純な `time()` 使用時の問題点も指摘。
 - [PyTorch Profilerの紹介記事（v1.8.1）](https://pytorch.org/blog/introducing-pytorch-profiler-the-new-and-improved-performance-tool/): 学習所要時間を細かな単位で分析できる新機能。
 - [PyTorchでのTPU活用に関する記事（Hugging Face）](https://huggingface.co/blog/pytorch-xla): PyTorch/XLA を用いた TPU 活用の取り組みを紹介。
 - [PyTorch Lightning v1.0.0リリース](https://github.com/PyTorchLightning/pytorch-lightning/releases/tag/1.0.0): ホームページ改修と初のコミュニティイベント開催の告知も掲載。

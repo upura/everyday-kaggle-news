@@ -90,7 +90,7 @@ LLM や自然言語処理分野のモデル公開、日本語リソース、ラ�
 - [Training and Finetuning Embedding Models with Sentence Transformers v3](https://huggingface.co/blog/train-sentence-transformers): 文埋め込みライブラリ v3 での学習方法の解説記事。
 - [KWJA](https://github.com/ku-nlp/kwja): 形態素解析や構文解析などを統一インターフェースで扱う日本語処理ライブラリ。
 - [近似最近傍探索ライブラリVoyagerで類似単語検索を試す](https://zenn.dev/chimuichimu/articles/bab071c182784c): Spotify 公開の ANN ライブラリを Annoy と比較する検証記事。
-- [Transformers v4.19.0リリース](https://github.com/huggingface/transformers/releases/tag/v4.19.0): Meta 公開の OPT (Open Pre-trained Transformer Language Models) などを追加。
+- [Transformers v4.19.0リリース](https://github.com/huggingface/transformers/releases/tag/v4.19.0): Meta 公開の OPT（Open Pre-trained Transformer Language Models）などを追加。
 - [Transformers v4.18.0リリース](https://github.com/huggingface/transformers/releases/tag/v4.18.0): 画像認識分野の ResNet などが新たに追加。
 - [Transformers v4.16.0リリース](https://github.com/huggingface/transformers/releases/tag/v4.16.0): 画像認識分野の Swin Transformer が新たに追加。
 - [Transformer用最適化ライブラリ「xFormers」公開（Facebook Research）](https://github.com/facebookresearch/xformers): PyTorch ベースの Transformer 最適化実装ライブラリ。
@@ -142,4 +142,4 @@ LLM や自然言語処理分野のモデル公開、日本語リソース、ラ�
 
 ## 関連概念
 
-- [自然言語処理コンペ](./nlp-llm.md) / [画像認識・視覚モデルの技術動向](./image-recognition-trends.md) / [PyTorch](./pytorch.md)
+- [自然言語処理コンペ](./nlp-llm.md) / [画像認識・視覚モデルの技術動向](./image-recognition-trends.md) / [深層学習の実装・高速化（PyTorch 等）](./pytorch.md)

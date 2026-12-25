@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ site.description }}">
   {% seo title=false %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <style>
@@ -17,8 +16,26 @@
       align-items: baseline;
       font-size: 14px;
     }
-    .site-nav .site-name { font-weight: bold; font-size: 16px; margin-right: 8px; }
+    .site-nav .site-name { font-weight: bold; font-size: 16px; margin-right: 8px; color: #1f2328; }
     .site-nav a { text-decoration: none; }
+    .site-nav a[aria-current="page"]:not(.site-name) {
+      font-weight: 600;
+      color: #1f2328;
+      border-bottom: 2px solid #0969da;
+      padding-bottom: 2px;
+    }
+    .site-nav .nav-kbd {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 5px;
+      font-size: 11px;
+      line-height: 16px;
+      color: #57606a;
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 4px;
+      vertical-align: baseline;
+    }
     .site-nav .nav-newsletter {
       margin-left: auto;
       padding: 3px 10px;
@@ -38,13 +55,72 @@
       margin: 16px 0;
     }
     .wkn-banner p:last-child { margin-bottom: 0; }
+    .page-toc {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 16px 0 24px;
+      font-size: 13px;
+    }
+    .page-toc summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #1f2328;
+      user-select: none;
+    }
+    .page-toc ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      line-height: 1.7;
+    }
+    .page-toc ul ul {
+      margin: 2px 0 4px;
+    }
+    .site-footer {
+      border-top: 1px solid #d8dee4;
+      margin-top: 48px;
+      padding: 20px 16px 32px;
+      font-size: 12px;
+      color: #57606a;
+      text-align: center;
+    }
+    .site-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 16px;
+      margin-bottom: 8px;
+    }
+    .site-footer a { color: #57606a; text-decoration: none; }
+    .site-footer a:hover { color: #0969da; text-decoration: underline; }
+    #back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 20;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1f2328;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #d0d7de;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      display: none;
+    }
+    #back-to-top:hover { background: #f6f8fa; border-color: #8c959f; }
+    @media (max-width: 640px) {
+      .site-nav .nav-kbd { display: none; }
+    }
   </style>
 </head>
 <body>
   <header class="site-nav">
     <a class="site-name" href="{{ '/' | relative_url }}">Everyday Kaggle News</a>
     <a href="{{ '/#目次' | relative_url }}">目次</a>
-    <a href="{{ '/docs/search.html' | relative_url }}">検索</a>
+    <a href="{{ '/docs/search.html' | relative_url }}" title="/ キーで検索へ移動">検索<kbd class="nav-kbd">/</kbd></a>
     <a href="{{ '/docs/concept-map.html' | relative_url }}">マップ</a>
     <a href="{{ '/docs/solutions.html' | relative_url }}">コンペ解法</a>
     <a href="{{ '/docs/calendar.html' | relative_url }}">開催カレンダー</a>
@@ -53,8 +129,103 @@
     <a href="https://github.com/upura/everyday-kaggle-news">GitHub</a>
     <a class="nav-newsletter" href="https://weeklykagglenews.substack.com/" target="_blank" rel="noopener">Weekly Kaggle News ↗</a>
   </header>
-  <div class="container-lg px-3 my-5 markdown-body">
+  <main class="container-lg px-3 my-5 markdown-body">
     {{ content }}
-  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="{{ '/' | relative_url }}">トップ・目次</a>
+      <a href="{{ '/docs/search.html' | relative_url }}">全文検索</a>
+      <a href="{{ '/docs/concept-map.html' | relative_url }}">概念マップ</a>
+      <a href="{{ '/docs/solutions.html' | relative_url }}">コンペ解法</a>
+      <a href="{{ '/docs/calendar.html' | relative_url }}">開催カレンダー</a>
+      <a href="{{ '/docs/wiki/log.html' | relative_url }}">更新ログ</a>
+      <a href="{{ '/CONTRIBUTING.html' | relative_url }}">コントリビューション</a>
+      <a href="https://github.com/upura/everyday-kaggle-news">GitHub</a>
+    </div>
+    <div>Everyday Kaggle News（Kaggle 非公式リンク集・LLM Wiki）</div>
+  </footer>
+  <button type="button" id="back-to-top" aria-label="ページ上部へ戻る">↑ トップへ</button>
+  <script>
+  (function () {
+    var path = location.pathname.replace(/index\.html$/, "");
+    document.querySelectorAll(".site-nav a[href]").forEach(function (a) {
+      var u = a.getAttribute("href");
+      if (!u || u.indexOf("http") === 0 || u.indexOf("#") !== -1) return;
+      var ap = u.replace(/index\.html$/, "");
+      if (ap === path) a.setAttribute("aria-current", "page");
+    });
+
+    // 自動ページ内目次（トップ・検索・マップ・カレンダー以外の 3 見出し以上のページ）
+    var skipSuffixes = ["/", "/docs/search.html", "/docs/concept-map.html", "/docs/calendar.html", "/docs/wiki/log.html"];
+    var skipToc = skipSuffixes.some(function (s) {
+      return s === "/" ? (path === "{{ '/' | relative_url }}".replace(/index\.html$/, "")) : path.slice(-s.length) === s;
+    });
+    var main = document.querySelector("main.markdown-body");
+    if (main && !skipToc) {
+      var headings = Array.prototype.slice.call(main.querySelectorAll("h2, h3")).filter(function (h) {
+        return h.id && !h.closest(".competition-entry") && !h.closest("#cmap-card") && !h.closest('[markdown="0"]');
+      });
+      var h2Count = headings.filter(function (h) { return h.tagName === "H2"; }).length;
+      if (h2Count >= 3 || (h2Count >= 2 && headings.length >= 4)) {
+        var nav = document.createElement("nav");
+        nav.className = "page-toc";
+        nav.setAttribute("aria-label", "ページ内目次");
+        var details = document.createElement("details");
+        if (window.innerWidth >= 768) details.open = true;
+        var summary = document.createElement("summary");
+        summary.textContent = "ページ内目次";
+        details.appendChild(summary);
+        var rootUl = document.createElement("ul");
+        var currentSubUl = null;
+        headings.forEach(function (h) {
+          var li = document.createElement("li");
+          var link = document.createElement("a");
+          link.href = "#" + h.id;
+          link.textContent = h.textContent.trim();
+          li.appendChild(link);
+          if (h.tagName === "H2") {
+            rootUl.appendChild(li);
+            currentSubUl = null;
+          } else if (rootUl.lastElementChild) {
+            if (!currentSubUl) {
+              currentSubUl = document.createElement("ul");
+              rootUl.lastElementChild.appendChild(currentSubUl);
+            }
+            currentSubUl.appendChild(li);
+          }
+        });
+        details.appendChild(rootUl);
+        nav.appendChild(details);
+        var firstH2 = main.querySelector("h2");
+        if (firstH2) firstH2.parentNode.insertBefore(nav, firstH2);
+      }
+    }
+
+    // トップへ戻るボタン
+    var topBtn = document.getElementById("back-to-top");
+    window.addEventListener("scroll", function () {
+      topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+    }, { passive: true });
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // "/" キーで検索入力欄へフォーカスまたは検索ページへ遷移
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var tag = (ev.target && ev.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (ev.target && ev.target.isContentEditable)) return;
+      ev.preventDefault();
+      var box = document.getElementById("search-box") || document.getElementById("filter-keyword");
+      if (box) {
+        box.focus();
+        box.select();
+      } else {
+        location.href = "{{ '/docs/search.html' | relative_url }}";
+      }
+    });
+  })();
+  </script>
 </body>
 </html>

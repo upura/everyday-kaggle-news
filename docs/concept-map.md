@@ -1,39 +1,64 @@
 # 概念マップ
 
-本サイトの全ページ（概念ページ+一覧ページ）と、ページ間の相互リンクを可視化したマップです。
-ノードの大きさは資料数、線の太さは相互リンクの本数を表します。ドラッグで移動、クリックで詳細を表示します。
+本サイトの全ページ（概念ページ + 一覧ページ）と、ページ間の相互リンクを可視化したマップです。
+ノードの大きさは資料数、線の太さは相互リンクの本数を表します。ドラッグで移動、クリック（またはタップ）で詳細を表示します。
 
 <style>
-#cmap-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+#cmap-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 8px; }
+#cmap-search {
+  font: inherit; font-size: 13px; padding: 5px 12px;
+  border: 1px solid #d0d7de; border-radius: 999px; min-width: 220px; flex: 1 1 220px; max-width: 340px;
+}
+#cmap-search:focus { outline: none; border-color: #0969da; box-shadow: 0 0 0 2px rgba(9,105,218,0.15); }
+#cmap-reset {
+  font: inherit; font-size: 12px; color: #57606a; background: #f6f8fa;
+  border: 1px solid #d0d7de; border-radius: 999px; padding: 5px 12px; cursor: pointer;
+}
+#cmap-reset:hover { background: #eaeef2; color: #1f2328; }
+#cmap-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
 #cmap-legend button {
   font: inherit; font-size: 13px; color: #57606a; background: #fff;
   border: 1px solid #d0d7de; border-radius: 999px; padding: 4px 12px 4px 8px;
   cursor: pointer; display: flex; align-items: center; gap: 7px;
 }
 #cmap-legend button .dot { width: 10px; height: 10px; border-radius: 50%; }
-#cmap-legend button[aria-pressed="true"] { border-color: #57606a; color: #1f2328; }
+#cmap-legend button[aria-pressed="true"] { border-color: #1f2328; color: #1f2328; font-weight: 600; background: #f6f8fa; }
 #cmap-stage { position: relative; border: 1px solid #d0d7de; border-radius: 8px; }
 #cmap-cv { width: 100%; height: 70vh; min-height: 420px; display: block; cursor: grab; }
 #cmap-card {
-  position: absolute; top: 12px; right: 12px; width: 250px; background: #fff;
+  position: absolute; top: 12px; right: 12px; width: 260px; max-width: calc(100% - 24px); background: #fff;
   border: 1px solid #d0d7de; border-radius: 8px; padding: 12px 14px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); font-size: 13px; display: none;
 }
 #cmap-card.show { display: block; }
-#cmap-card .group { font-size: 11px; color: #57606a; display: flex; align-items: center; gap: 6px; }
+#cmap-card .card-close {
+  position: absolute; top: 8px; right: 10px; border: none; background: transparent;
+  color: #57606a; font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 4px;
+}
+#cmap-card .group { font-size: 11px; color: #57606a; display: flex; align-items: center; gap: 6px; padding-right: 18px; }
 #cmap-card .group .dot { width: 9px; height: 9px; border-radius: 50%; }
 #cmap-card h3 { font-size: 15px; margin: 6px 0 8px; }
 #cmap-card .meta { color: #57606a; margin-bottom: 8px; }
-#cmap-card .nbrs { color: #57606a; line-height: 1.7; }
+#cmap-card .nbrs { color: #57606a; line-height: 1.8; }
+#cmap-card .nbr-btn {
+  font: inherit; font-size: 12px; color: #0969da; background: #f6f8fa;
+  border: 1px solid #d0d7de; border-radius: 999px; padding: 1px 8px;
+  margin: 2px 3px 2px 0; cursor: pointer;
+}
+#cmap-card .nbr-btn:hover { background: #ddf4ff; border-color: #0969da; }
 #cmap-note { font-size: 12px; color: #6e7781; margin-top: 8px; }
 </style>
 
+<div id="cmap-toolbar">
+  <input type="search" id="cmap-search" placeholder="ページ名で検索・選択（例: 時系列、LLM、画像）" aria-label="ページ名で検索">
+  <button type="button" id="cmap-reset">表示リセット</button>
+</div>
 <div id="cmap-legend" role="group" aria-label="話題グループの絞り込み"></div>
 <div id="cmap-stage">
   <canvas id="cmap-cv"></canvas>
   <div id="cmap-card"></div>
 </div>
-<p id="cmap-note">グループをクリックすると絞り込めます。ページの一覧は<a href="../README.md">目次</a>、リンク単位の検索は<a href="./search.md">検索</a>へ。</p>
+<p id="cmap-note">グループや検索欄で絞り込めます。カード内の接続ページ名を押すとそのノードへ移動します。ページの一覧は<a href="../README.md">目次</a>、リンク単位の検索は<a href="./search.md">検索</a>へ。</p>
 
 <script>
 (function () {
@@ -45,6 +70,8 @@
   var ctx = cv.getContext("2d");
   var card = document.getElementById("cmap-card");
   var legend = document.getElementById("cmap-legend");
+  var searchBox = document.getElementById("cmap-search");
+  var resetBtn = document.getElementById("cmap-reset");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var groupColor = function (g) { return COLORS[GROUPS.indexOf(g)] || INK2; };
 
@@ -69,9 +96,10 @@
     nodes.forEach(function (n) { nbrs[n.id] = []; });
     edges.forEach(function (e) { nbrs[e.a.id].push(e.b); nbrs[e.b.id].push(e.a); });
 
-    var focusGroup = null, hovered = null, selected = null, dragging = null;
+    var focusGroup = null, searchQuery = "", hovered = null, selected = null, dragging = null;
     GROUPS.forEach(function (g) {
       var b = document.createElement("button");
+      b.type = "button";
       b.setAttribute("aria-pressed", "false");
       var d = document.createElement("span");
       d.className = "dot";
@@ -86,6 +114,36 @@
         draw();
       });
       legend.appendChild(b);
+    });
+
+    searchBox.addEventListener("input", function () {
+      searchQuery = searchBox.value.trim().toLowerCase();
+      if (!searchQuery) {
+        selected = null;
+        showCard(hovered);
+        draw();
+        return;
+      }
+      var matched = nodes.filter(function (n) { return n.label.toLowerCase().indexOf(searchQuery) !== -1; });
+      if (matched.length === 1) {
+        selected = matched[0];
+        showCard(selected);
+      } else {
+        selected = null;
+        showCard(null);
+      }
+      draw();
+    });
+
+    resetBtn.addEventListener("click", function () {
+      focusGroup = null;
+      searchQuery = "";
+      selected = null;
+      hovered = null;
+      searchBox.value = "";
+      legend.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      showCard(null);
+      draw();
     });
 
     var W = 0, H = 0;
@@ -128,10 +186,16 @@
       });
     }
 
+    function matchesQuery(n) {
+      return !searchQuery || n.label.toLowerCase().indexOf(searchQuery) !== -1;
+    }
+
     function dimmed(n) {
       var active = selected || hovered;
       if (active) return n !== active && nbrs[active.id].indexOf(n) === -1;
-      return focusGroup ? n.group !== focusGroup : false;
+      if (focusGroup && n.group !== focusGroup) return true;
+      if (searchQuery && !matchesQuery(n)) return true;
+      return false;
     }
 
     function draw() {
@@ -141,7 +205,8 @@
       var active = selected || hovered;
       edges.forEach(function (e) {
         var on = active ? (e.a === active || e.b === active)
-          : (!focusGroup || (e.a.group === focusGroup && e.b.group === focusGroup));
+          : ((!focusGroup || (e.a.group === focusGroup && e.b.group === focusGroup)) &&
+             (!searchQuery || (matchesQuery(e.a) && matchesQuery(e.b))));
         ctx.strokeStyle = EDGE;
         ctx.globalAlpha = on ? 1 : 0.12;
         ctx.lineWidth = 1 + e.w * 0.6;
@@ -157,7 +222,7 @@
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
-        if (n === selected || n === hovered) {
+        if (n === selected || n === hovered || (searchQuery && matchesQuery(n))) {
           ctx.strokeStyle = INK;
           ctx.lineWidth = 2;
           ctx.stroke();
@@ -178,9 +243,14 @@
     }
     function showCard(n) {
       if (!n) { card.className = ""; return; }
-      var ns = nbrs[n.id].slice().sort(function (a, b) { return b.deg - a.deg; })
-        .map(function (m) { return esc(m.label); }).join("、") || "なし(目次からのみ到達)";
+      var sortedNbrs = nbrs[n.id].slice().sort(function (a, b) { return b.deg - a.deg; });
+      var ns = sortedNbrs.length
+        ? sortedNbrs.map(function (m) {
+            return '<button type="button" class="nbr-btn" data-id="' + esc(m.id) + '">' + esc(m.label) + "</button>";
+          }).join("")
+        : "なし（目次からのみ到達）";
       card.innerHTML =
+        '<button type="button" class="card-close" aria-label="閉じる">×</button>' +
         '<div class="group"><span class="dot" style="background:' + groupColor(n.group) +
         '"></span>' + esc(n.group) + "</div><h3>" + esc(n.label) + "</h3>" +
         '<div class="meta">資料 ' + n.links + " 件 / 接続 " + n.deg + "</div>" +
@@ -189,29 +259,83 @@
       card.className = "show";
     }
 
+    card.addEventListener("click", function (ev) {
+      if (ev.target.closest(".card-close")) {
+        selected = null;
+        showCard(null);
+        draw();
+        return;
+      }
+      var btn = ev.target.closest(".nbr-btn");
+      if (!btn) return;
+      var target = byId[btn.getAttribute("data-id")];
+      if (target) {
+        selected = target;
+        showCard(selected);
+        draw();
+      }
+    });
+
     function pick(mx, my) {
       var x = mx - W / 2, y = my - H / 2;
       for (var i = nodes.length - 1; i >= 0; i--) {
         var n = nodes[i];
         var dx = x - n.x, dy = y - n.y;
-        if (dx * dx + dy * dy <= (n.r + 6) * (n.r + 6)) return n;
+        if (dx * dx + dy * dy <= (n.r + 8) * (n.r + 8)) return n;
       }
       return null;
     }
     function pos(ev) {
       var r = cv.getBoundingClientRect();
-      var p = ev.touches ? ev.touches[0] : ev;
+      var p = (ev.touches && ev.touches[0]) || (ev.changedTouches && ev.changedTouches[0]) || ev;
       return { x: p.clientX - r.left, y: p.clientY - r.top };
     }
 
-    cv.addEventListener("mousemove", function (ev) {
+    var frames = 0, running = false;
+    function ensureLoop() {
+      if (reduced || running) return;
+      running = true;
+      (function loop() {
+        step();
+        draw();
+        if (++frames < 900 || dragging) {
+          requestAnimationFrame(loop);
+        } else {
+          running = false;
+        }
+      })();
+    }
+
+    var dragMoved = false, downPos = null;
+    function onPointerDown(ev, isTouch) {
+      var p = pos(ev);
+      var hit = pick(p.x, p.y);
+      if (isTouch && !hit) {
+        if (selected) { selected = null; showCard(null); draw(); }
+        return;
+      }
+      if (isTouch && hit) ev.preventDefault();
+      dragging = hit;
+      dragMoved = false;
+      downPos = p;
+      if (dragging && !reduced) {
+        frames = Math.min(frames, 650);
+        ensureLoop();
+      }
+    }
+    function onPointerMove(ev, isTouch) {
       var p = pos(ev);
       if (dragging) {
+        if (isTouch) ev.preventDefault();
+        if (downPos && (Math.abs(p.x - downPos.x) > 4 || Math.abs(p.y - downPos.y) > 4)) {
+          dragMoved = true;
+        }
         dragging.x = p.x - W / 2;
         dragging.y = p.y - H / 2;
         if (reduced) draw();
         return;
       }
+      if (isTouch) return;
       var n = pick(p.x, p.y);
       if (n !== hovered) {
         hovered = n;
@@ -219,23 +343,33 @@
         if (!selected) showCard(n);
         draw();
       }
-    });
-    cv.addEventListener("mousedown", function (ev) {
-      var p = pos(ev);
-      dragging = pick(p.x, p.y);
-    });
-    window.addEventListener("mouseup", function (ev) {
-      if (dragging) {
-        var p = pos(ev);
-        var n = pick(p.x, p.y);
-        if (n === dragging) {
-          selected = selected === n ? null : n;
-          showCard(selected || hovered);
+    }
+    function onPointerUp(ev) {
+      if (!dragging) {
+        if (downPos && !dragMoved) {
+          selected = null;
+          showCard(hovered);
+          draw();
         }
-        dragging = null;
-        draw();
+        downPos = null;
+        return;
       }
-    });
+      if (!dragMoved) {
+        selected = selected === dragging ? null : dragging;
+        showCard(selected || hovered);
+      }
+      dragging = null;
+      downPos = null;
+      draw();
+    }
+
+    cv.addEventListener("mousemove", function (ev) { onPointerMove(ev, false); });
+    cv.addEventListener("mousedown", function (ev) { downPos = pos(ev); dragMoved = false; onPointerDown(ev, false); });
+    window.addEventListener("mouseup", function (ev) { if (downPos || dragging) onPointerUp(ev); });
+
+    cv.addEventListener("touchstart", function (ev) { onPointerDown(ev, true); }, { passive: false });
+    cv.addEventListener("touchmove", function (ev) { onPointerMove(ev, true); }, { passive: false });
+    cv.addEventListener("touchend", function (ev) { onPointerUp(ev); });
     window.addEventListener("resize", resize);
 
     resize();
@@ -243,18 +377,7 @@
       for (var k = 0; k < 600; k++) step();
       draw();
     } else {
-      var frames = 0;
-      (function loop() {
-        step();
-        draw();
-        if (++frames < 900 || dragging) requestAnimationFrame(loop);
-        else {
-          cv.addEventListener("mousedown", function () {
-            frames = 600;
-            requestAnimationFrame(loop);
-          }, { once: true });
-        }
-      })();
+      ensureLoop();
     }
   }
 })();

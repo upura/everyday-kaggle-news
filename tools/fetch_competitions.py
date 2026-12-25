@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """開催中および終了直後の Kaggle コンペのうちメダル対象のものを docs/competitions.json に書き出す。
 
-Kaggle API (https://www.kaggle.com/api/v1/competitions/list) を標準ライブラリのみで叩き、
-awardsPoints(メダル・ポイント付与のランク対象コンペ)が偽のものは除外する。
-認証情報は次の順で読む(KGAT_ で始まる新形式トークンは Bearer、従来の username/key は Basic):
+Kaggle API（https://www.kaggle.com/api/v1/competitions/list）を標準ライブラリのみで叩き、
+awardsPoints（メダル・ポイント付与のランク対象コンペ）が偽のものは除外する。
+認証情報は次の順で読む（KGAT_ で始まる新形式トークンは Bearer、従来の username/key は Basic）:
 KAGGLE_API_TOKEN → KAGGLE_USERNAME / KAGGLE_KEY → ~/.kaggle/kaggle.json
 docs/calendar.md がこの JSON を読み込んでタイムライン表示する。
 
-Kaggle API は締切を過ぎたコンペを返さないため、終了直後(RECENTLY_ENDED_DAYS 以内)のコンペは
-前回の出力ファイルから引き継ぐ。GitHub Actions が出力を毎日コミットして状態をつなぐ。
+Kaggle API は締切を過ぎたコンペを返さないため、終了直後（RECENTLY_ENDED_DAYS 以内）のコンペは
+公開中の GitHub Pages（--prev-url）および前回の出力ファイルから引き継ぐ。
 
-Usage: python3 tools/fetch_competitions.py [output.json]
+Usage: python3 tools/fetch_competitions.py [output.json] [--prev-url URL]
 """
 
+import argparse
 import base64
 import json
 import os
-import sys
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -74,14 +74,30 @@ def parse_date(value):
     return dt.astimezone(timezone.utc)
 
 
-def carry_over(path, seen, keep_since, now):
-    """API から消えた終了直後のコンペを前回の出力から引き継ぐ。"""
-    if not path.exists():
-        return []
-    try:
-        previous = json.loads(path.read_text(encoding="utf-8")).get("competitions") or []
-    except (OSError, ValueError):
-        return []
+def load_previous_items(path, prev_url):
+    items = []
+    if prev_url:
+        try:
+            req = urllib.request.Request(
+                prev_url, headers={"User-Agent": "everyday-kaggle-news"}
+            )
+            with urllib.request.urlopen(req, timeout=20) as res:
+                items.extend(json.load(res).get("competitions") or [])
+        except (OSError, ValueError):
+            pass
+    if path.exists():
+        try:
+            items.extend(
+                json.loads(path.read_text(encoding="utf-8")).get("competitions") or []
+            )
+        except (OSError, ValueError):
+            pass
+    return items
+
+
+def carry_over(path, prev_url, seen, keep_since, now):
+    """API から消えた終了直後のコンペを前回の出力（公開中の URL およびローカルファイル）から引き継ぐ。"""
+    previous = load_previous_items(path, prev_url)
     carried = []
     for item in previous:
         slug = item.get("slug")
@@ -97,7 +113,17 @@ def carry_over(path, seen, keep_since, now):
 
 
 def main():
-    out_path = Path(sys.argv[1] if len(sys.argv) > 1 else "docs/competitions.json")
+    parser = argparse.ArgumentParser(description="Fetch active Kaggle competitions.")
+    parser.add_argument(
+        "output", nargs="?", default="docs/competitions.json", help="Output JSON path"
+    )
+    parser.add_argument(
+        "--prev-url",
+        default="",
+        help="URL of deployed competitions.json for carrying over recently ended competitions",
+    )
+    args = parser.parse_args()
+    out_path = Path(args.output)
     header = auth_header()
 
     now = datetime.now(timezone.utc)
@@ -117,18 +143,18 @@ def main():
             deadline = parse_date(item.get("deadline"))
             if deadline is None or deadline < keep_since:
                 continue
-            # メダル対象のみ掲載(フィールドが無い場合は除外しない)
+            # メダル対象のみ掲載（フィールドが無い場合は除外しない）
             if item.get("awardsPoints") is False:
                 continue
             start = parse_date(item.get("enabledDate"))
             competitions.append(
                 {
                     "slug": slug,
-                    "title": item.get("title") or slug,
+                    "title": (item.get("title") or slug).strip(),
                     "url": item.get("url") or f"https://www.kaggle.com/competitions/{slug}",
-                    "category": item.get("category") or "Other",
-                    "reward": (item.get("reward") or "").replace(" Usd", " USD"),
-                    "organization": item.get("organizationName") or "",
+                    "category": (item.get("category") or "Other").strip(),
+                    "reward": (item.get("reward") or "").replace(" Usd", " USD").strip(),
+                    "organization": (item.get("organizationName") or "").strip(),
                     "start": start.strftime("%Y-%m-%d") if start else None,
                     "deadline": deadline.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "teamCount": item.get("teamCount") or 0,
@@ -136,7 +162,7 @@ def main():
                 }
             )
 
-    competitions.extend(carry_over(out_path, seen, keep_since, now))
+    competitions.extend(carry_over(out_path, args.prev_url, seen, keep_since, now))
     competitions.sort(key=lambda c: c["deadline"])
     payload = {
         "updatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),

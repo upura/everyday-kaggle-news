@@ -5,7 +5,7 @@
 
 ## 押さえどころ
 
-- Kaggle で培ったスキルの実務転用は、個々の感想を超えて「制度化」が進んでいる。LINEヤフー「AIドラゴン桜」や DeNA、リクルート、業務時間の一部を活動に充てられる nablas の社内制度など、複数の企業でコンペ参加を人材育成に組み込む動きが確認できる。北陸新幹線の着雪量予測モデルやメルカリ Shops の価格推定モデルのように、コンペ由来の解法がそのまま実運用に至った事例も積み重なっている
+- Kaggle で培ったスキルの実務転用は、個々の感想を超えて「制度化」が進んでいる。LINEヤフー「AIドラゴン桜」や DeNA、リクルート、業務時間の一部を活動に充てられる nablas の社内制度など、複数の企業でコンペ参加を人材育成に組み込む動きが確認できる。北陸新幹線の着雪量予測モデルやメルカリ Shops の価格推定モデルのように、コンペ由来の解法がそのまま実運用に至った事例も積み重なっている。
 - コンペと開発実務は企画や制約、チーム連携などの点で異なるため、この差分を意識することが実務への橋渡しになる。
 - 一方で手順の骨格は共通しており、コンペの「課題把握 → 評価設計 → ベースライン → 改善」をそのままプロダクト開発の進め方に対応づける整理もある（[Kaggler 流のプロダクト開発入門！](https://zenn.dev/elith/articles/609498a4109ad2)）。
 - 「時間をかけたのに知識が増えない」という停滞は、目的が順位表（LB）のスコア最大化にすり替わり、公開ノートブックや AI の出力をそのまま使うことから起きやすい（[Kaggle で成長するために意識したこと](https://speakerdeck.com/prgckwb/kaggledecheng-chang-surutameniyi-shi-sitakoto)）。
@@ -59,7 +59,7 @@
 - [Competitionsだけじゃない！ Kaggle Notebooks Grandmasterのすすめ](https://speakerdeck.com/corochann/competitionstakesiyanai-kaggle-notebooks-grandmasternosusume): Notebooks 部門への取り組み方を紹介する二冠 Grandmaster の発表資料。
 - [関西Kaggler会 交流会 in Osaka 2024#2 データ分析コンペとの向き合い方 ver2](https://speakerdeck.com/takaito/guan-xi-kagglerhui-jiao-liu-hui-in-osaka-2024-number-2-detafen-xi-konpetonoxiang-kihe-ifang-ver2): 個人参加のメリットとデメリットを含め、コンペとの向き合い方をまとめた発表資料。
 - [競技としてのKaggle、役に立つKaggle](https://speakerdeck.com/yu4u/jing-ji-tositenokaggle-yi-nili-tukaggle): 画像コンペを題材にコンペの流れと Tips をまとめた Grandmaster の発表資料。
-- [今年5月からKaggleに参加した方の振り返り記事](https://qiita.com/Java_is_a_sparrow/items/b4f4dd4a2c4530db5a72): 初参加コンペの感想や心構えを綴る記事。
+- [今年5月からKaggleに参加した方の振り返り記事](https://qiita.com/Java_is_a_sparrow/items/b4f4dd4a2c4530db5a72): 2021 年 5 月の初参加コンペの感想や心構えを綴る記事。
 - [Kaggleにおけるコンペ以外のカテゴリの魅力を紹介する記事](https://zenn.dev/koukyo1994/articles/7b8b06de0680f0): Notebook・Discussion・Dataset に投稿する楽しさとメダル獲得の心掛けを紹介。
 - [直近3年間のKaggle優勝解法を分析した記事](https://www.datarobot.com/jp/blog/is-deep-learning-almighty/): 非構造化データはディープラーニング、テーブルデータは勾配ブースティングという傾向を分析。
 - [機械学習モデル運用の注意点を論じる記事](https://tjo.hatenablog.com/entry/2020/02/24/201203): 『Kaggleで勝つデータ分析の技術』を題材に、AutoML の活用とモデル運用時の注意点を整理した記事。

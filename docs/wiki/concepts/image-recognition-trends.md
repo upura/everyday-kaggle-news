@@ -144,4 +144,4 @@ Vision Transformer、CLIP、自己教師あり学習など画像認識分野の�
 
 ## 関連概念
 
-- [画像認識コンペ](./image-recognition.md) / [LLM・自然言語処理の技術動向](./nlp-llm-trends.md) / [PyTorch](./pytorch.md)
+- [画像認識コンペ](./image-recognition.md) / [LLM・自然言語処理の技術動向](./nlp-llm-trends.md) / [深層学習の実装・高速化（PyTorch 等）](./pytorch.md)

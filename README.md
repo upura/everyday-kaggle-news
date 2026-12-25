@@ -79,10 +79,10 @@
 [u++](https://www.kaggle.com/sishihara) が毎週金曜日に配信するニュースレター「[Weekly Kaggle News](https://weeklykagglenews.substack.com/)」の掲載リンクをもとに、LLM が話題ごとの知見の統合と相互リンクを更新し、編集者が Pull Request のレビューを経て反映しています。
 
 競技プログラミングサイト「[AtCoder](https://atcoder.jp/)」向けの情報集約サイト「[AtCoder Clans](https://kato-hiro.github.io/AtCoderClans/)」のような立ち位置を目指しています。
-なお既存の類似サイトとして、日本人 Kaggler コミュニティ「kaggler-ja」による「[Kaggler Ja Wiki](https://kaggler-ja.wiki/)」があります。
+なお先行する類似サイトとして、日本人 Kaggler コミュニティ「[kaggler-ja](https://yutori-datascience.hatenablog.com/entry/2017/08/23/143146)」による「Kaggler Ja Wiki」（現在は公開終了）がありました。
 
-- 週次: Weekly Kaggle News の配信後、GitHub Actions（[weekly-ingest](./.github/workflows/weekly-ingest.yml)）が最新号を取り込み、Pull Request を作成します。号に含まれる URL が展開され、重複を除いて各話題ページ・一覧ページに追加されます。編集者がレビューしてマージすると GitHub Pages に反映されます。Gemini CLI で `/ingest <URL>` を手動実行することもできます
-- 月次: `/lint` でリンク切れ・重複・形式の検査を実行します
+- 週次: Weekly Kaggle News の配信後、GitHub Actions（[weekly-ingest](https://github.com/upura/everyday-kaggle-news/blob/main/.github/workflows/weekly-ingest.yml)）が最新号を取り込み、Pull Request を作成します。号に含まれる URL が展開され、重複を除いて各話題ページ・一覧ページに追加されます。編集者がレビューしてマージすると GitHub Pages に反映されます。Gemini CLI で `/ingest <URL>` を手動実行することもできます
+- 月次: GitHub Actions（[monthly-linkcheck](https://github.com/upura/everyday-kaggle-news/blob/main/.github/workflows/monthly-linkcheck.yml)）および `/lint` で外部リンク切れ・重複・形式の検査を実行します
 
 ## 貢献
 
