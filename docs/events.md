@@ -25,7 +25,7 @@
     - [YouTube](https://www.youtube.com/playlist?list=PLkBjLQIGEjJlciM9lEz1AsuZZ8lDgyxDu)
 - [Kaggle Meetup #5](https://connpass.com/event/105298/presentation/)
     - [YouTube](https://www.youtube.com/watch?v=2RydQQDeIGU)
-    - [toggeter](https://posfie.com/@upura0/p/96NXDkR)
+    - [Posfie（旧 Togetter）](https://posfie.com/@upura0/p/96NXDkR)
 - [Kaggle Meetup #6](https://connpass.com/event/132935/)
 - [Kaggle Tokyo Meetup 2023](https://connpass.com/event/292810/)
 
@@ -39,11 +39,11 @@
 
 ## 分析コンペLT会
 
-https://kaggle-friends.connpass.com/
+- [分析コンペLT会（connpass）](https://kaggle-friends.connpass.com/)
 
 ## 関東 Kaggler 会
 
-- [第7回 関東Kaggler会](https://kanto-kaggler.connpass.com/event/415662/): 1 月 15 日開催のイベント告知。現地参加、発表、YouTube 視聴などの参加枠が募集されている。
+- [第7回 関東Kaggler会](https://kanto-kaggler.connpass.com/event/415662/): 2027 年 1 月 15 日開催のイベント告知。現地参加、発表、YouTube 視聴などの参加枠が案内されている。
 - [第 6 回 関東 Kaggler 会](https://kanto-kaggler.connpass.com/event/397753/)
     - [第6回 関東Kaggler会に参加してきました](https://nakakiiro.hateblo.jp/entry/2026/08/08/090000): 参加者視点の参加録。招待講演 4 件の内容と会場の雰囲気を紹介している。
     - [【第6回】関東Kaggler会の参加レポート](https://takaito0423.hatenablog.com/entry/2026/08/08/213952): 運営視点のレポート。会場・タイムテーブルや各発表のメモに加え、初参加者向けの案内も兼ねている。
@@ -61,18 +61,17 @@ https://kaggle-friends.connpass.com/
 
 ## 関西 Kaggler 会
 
-https://kansaikaggler.connpass.com/
-
+- [関西Kaggler会（connpass）](https://kansaikaggler.connpass.com/)
 - [関西Kaggler会 交流会 in Osaka 2026#2](https://kansaikaggler.connpass.com/event/398749/)
     - [関西Kaggler会 交流会 2026#2に行ってきた！](https://zenn.dev/gatechnologies/articles/dfd3ee69752a29): コンペ運営と参加の裏側や生成 AI 活用に関する LT、懇親会の雰囲気、コミュニティの特徴を紹介する参加録。
 - [関西Kaggler会 交流会 in Osaka 2026#1](https://kansaikaggler.connpass.com/event/375733/)
     - [「関西Kaggler会 交流会 2026#1」 に行ってきた！](https://zenn.dev/gatechnologies/articles/3df2a1bdf6be2c): 発表内容を紹介する参加録。
 - [関西Kaggler会 交流会 in Osaka 2025#3](https://kansaikaggler.connpass.com/event/360825/)
+    - [関西Kaggler会 2025#3 に参加してきました](https://nakakiiro.hateblo.jp/entry/2025/11/16/160000)
+    - [「関西Kaggler会 交流会 in Osaka 2025#3」の参加レポート](https://takaito0423.hatenablog.com/entry/2025/11/17/231650)
 - [関西Kaggler会 交流会 in Osaka 2024#2](https://kansaikaggler.connpass.com/event/316950/)
 - [関西Kaggler会 交流会 in Osaka 2024#1](https://kansaikaggler.connpass.com/event/303413/)
 - [関西Kaggler会 交流会 in Osaka 2023#3](https://kansaikaggler.connpass.com/event/288677/)
-    - [関西Kaggler会 2025#3 に参加してきました](https://nakakiiro.hateblo.jp/entry/2025/11/16/160000)
-    - [「関西Kaggler会 交流会 in Osaka 2025#3」の参加レポート](https://takaito0423.hatenablog.com/entry/2025/11/17/231650)
 
 ## 湘南 Kaggler 会
 
@@ -105,14 +104,14 @@ https://kansaikaggler.connpass.com/
 
 ## その他
 
-- [5-Day AI Evaluation Intensive Course with Google](https://www.kaggle.com/competitions/5-day-ai-evaluation-intensive-course-with-google): 1 月 25〜29 日に Kaggle 上で開講される 5 日間のオンライン講座。AI の評価手法を扱い、Claude Code や Antigravity などのツール利用を前提としている。
+- [5-Day AI Evaluation Intensive Course with Google](https://www.kaggle.com/competitions/5-day-ai-evaluation-intensive-course-with-google): 2027 年 1 月 25〜29 日に Kaggle 上で開講される 5 日間のオンライン講座。AI の評価手法を扱い、Claude Code や Antigravity などのツール利用を前提としている。
 - [Kaggler オープンハウス @ PFNオフィス](https://preferred-networks.connpass.com/event/410824/): 2026 年 11 月 27 日に Preferred Networks のオフィスで開催されたイベント。
     - [Kaggler オープンハウス@PFN 当日スライド(2026-11-27)](https://speakerdeck.com/pfn/20261127_kaggler_open_house_pfn): Kaggriculture 優勝解法を含む複数の発表をまとめた当日資料。
-- [Bench Summit](https://rsvp.withgoogle.com/events/bench-summit-by-kaggle?pli=1): AI のベンチマーク評価の信頼性と標準化を議論する、Kaggle らが主催したサミット。録画は後日公式 YouTube チャンネルで配信される。
+- [Bench Summit](https://rsvp.withgoogle.com/events/bench-summit-by-kaggle?pli=1): 2026 年 10 月に Kaggle や Google DeepMind らが主催した、AI のベンチマーク評価の信頼性と標準化を議論するサミット。講演録画は Kaggle 公式 YouTube チャンネルで公開されている。
 - [Fields Model Day with AIMO Winners and Organisers: 21 July 2026](https://llmc.nii.ac.jp/topics/fields-model-day-with-aimo-winners-and-organisers-21-july-2026/): 2026 年 7 月 21 日に国立情報学研究所で開催された AI Mathematical Olympiad（AIMO）の報告会。主催者と上位入賞者が登壇し、国内の定理証明・AI4Math 研究の概況と併せて発表された。
 - [Kaggle x コーディングエージェント勉強会 - Kaggleのチュートリアル7版公開記念 -](https://www.youtube.com/watch?v=SqCnI-hpnzM): 『Kaggleのチュートリアル第7版』の公開記念に開催された勉強会の録画。コーディングエージェントの活用とエージェント時代の取り組み方をテーマに、発表とパネルディスカッションが行われた。
 - [Kaggle x コーディングエージェント勉強会の発表資料まとめ](https://note.com/currypurin/n/nadeecf1c48d8): 上記の勉強会と併催された入門講座の告知・資料まとめ。成長の心構え、uv や Polars の知見をエージェントに渡す工夫、コミュニティ運営など登壇者ごとの資料へリンクしている。
-- [Kaggle「AI Agent Security」コンペ \| ソリューション共有会 @ Elith](https://elith.connpass.com/event/405693/): 2026 年 9 月 20 日開催の解法共有会。成功した戦略だけでなく失敗した実験の共有も掲げ、現地（文京区）とオンラインのハイブリッドで実施される。
+- [Kaggle「AI Agent Security」コンペ \| ソリューション共有会 @ Elith](https://elith.connpass.com/event/405693/): 2026 年 9 月 20 日開催の解法共有会。成功した戦略だけでなく失敗した実験の共有も掲げ、現地（文京区）とオンラインのハイブリッドで実施された。
 - [Kaggler の海外経験を聞く会 #2](https://kaggler-international.connpass.com/event/408604/): 日系企業の駐在員と 2025 年国際人工知能オリンピック（IOAI）日本代表経験者をゲストに招き、海外での就業や進学の経験を聞くイベント。
 - [Kaggler の海外経験を聞く会 #1](https://kaggler-international.connpass.com/event/397666/)
 - [RECRUIT TECH CONFERENCE 2026](https://www.recruit.co.jp/special/techconference2026/): Kaggle Grandmaster や Master が登壇した技術カンファレンス。

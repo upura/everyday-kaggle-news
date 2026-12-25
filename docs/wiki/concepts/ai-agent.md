@@ -32,6 +32,7 @@ Claude Code などの LLM エージェントを道具としてコンペ作業に
 - [NVIDIA Kaggle Plugin](https://github.com/NVIDIA/nvidia-kaggle): Kaggle の公開解法を収集するコーディングエージェント向けプラグイン。過去解法サーベイの自動化に使える。
 - [AIコーディングツール実践比較：Kaggleタスクで見えたClaude Code・Manus AI・Cline・Devinの最適な活用場面](https://zenn.dev/mkj/articles/fbb48ba58c77a1): Kaggle コンペを題材に 4 つの AI コーディングツールを比較検証した記事。
 - [AI搭載エディタCursorの紹介と機械学習コンペでの使用レビュー](https://speakerdeck.com/k951286/aida-zai-eteitacursornoshao-jie-toji-jie-xue-xi-konhetenoshi-yong-rehiyu): AI 支援エディタ Cursor の機能紹介とコンペでの使用レビュー。
+- [Comp with Agent - AI agent for autonomous competition](https://github.com/jintonic3561/comp_with_agent): Kaggle データセットを題材に、MCP を活用して自律的なデータ分析エージェントを構築した実装リポジトリ。
 
 ### 評価ベンチマーク・初期事例
 

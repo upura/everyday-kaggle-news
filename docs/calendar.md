@@ -58,6 +58,9 @@
 #cal-long-section, #cal-table-section { display: none; }
 #cal-table td, #cal-table th { white-space: nowrap; }
 #cal-table td:first-child, #cal-table th:first-child { white-space: normal; }
+#cal-table th[data-sort] { cursor: pointer; user-select: none; }
+#cal-table th[data-sort]:hover { background: #eaeef2; }
+#cal-table th .sort-ind { font-size: 10px; color: #57606a; margin-left: 4px; }
 @media (max-width: 640px) { #cal-names { flex-basis: 130px; } }
 </style>
 
@@ -86,7 +89,7 @@
   <h2>一覧（表形式）</h2>
   <div style="overflow-x:auto">
     <table id="cal-table">
-      <thead><tr><th>コンペ</th><th>カテゴリ</th><th>開始</th><th>締切（JST）</th><th>残り</th><th>賞金</th><th>チーム数</th></tr></thead>
+      <thead><tr><th data-sort="title">コンペ</th><th data-sort="cat">カテゴリ</th><th data-sort="startT">開始</th><th data-sort="end" aria-sort="ascending">締切（JST）<span class="sort-ind">▲</span></th><th>残り</th><th>賞金</th><th data-sort="teamCount">チーム数</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -186,7 +189,7 @@
       dot.className = "dot";
       dot.style.background = colorOf(cat);
       b.appendChild(dot);
-      b.appendChild(document.createTextNode(cat + " (" + n + ")"));
+      b.appendChild(document.createTextNode(cat + "（" + n + "）"));
       b.addEventListener("click", function () {
         active[cat] = !active[cat];
         b.setAttribute("aria-pressed", String(active[cat]));
@@ -268,6 +271,10 @@
     });
     document.querySelector(".cal-wrap").classList.add("show");
     document.getElementById("cal-wrap-note").style.display = "block";
+    var scrollEl = document.getElementById("cal-scroll");
+    if (scrollEl && scrollEl.clientWidth < 360) {
+      scrollEl.scrollLeft = Math.max(0, x(today) - 48);
+    }
   }
 
   function daysLeft(c) { return Math.ceil((c.end - Date.now()) / DAY); }
@@ -351,13 +358,16 @@
 
   function buildTable(comps) {
     var tbody = document.querySelector("#cal-table tbody");
+    var tableRows = [];
+    var sortKey = "end", sortDir = 1;
+
     comps.forEach(function (c) {
       var tr = document.createElement("tr");
       if (c.ended) { tr.className = "ended"; }
       var cells = [
         null, c.cat, c.startT ? ymd(jstDay(c.startT)) : "-",
         jstDateTime(new Date(c.end)), remaining(c),
-        c.reward || "-", c.teamCount ? String(c.teamCount) : "-"
+        c.reward || "-", c.teamCount ? c.teamCount.toLocaleString("ja-JP") : "-"
       ];
       cells.forEach(function (v, i) {
         var td = document.createElement("td");
@@ -373,7 +383,41 @@
       });
       tbody.appendChild(tr);
       rows.push({ comp: c, els: [tr] });
+      tableRows.push({ comp: c, tr: tr });
     });
+
+    var ths = document.querySelectorAll("#cal-table th[data-sort]");
+    ths.forEach(function (th) {
+      th.setAttribute("data-label", th.textContent.replace(/[▲▼]/g, "").trim());
+      th.addEventListener("click", function () {
+        var k = th.getAttribute("data-sort");
+        if (sortKey === k) {
+          sortDir = -sortDir;
+        } else {
+          sortKey = k;
+          sortDir = k === "teamCount" ? -1 : 1;
+        }
+        ths.forEach(function (other) {
+          other.removeAttribute("aria-sort");
+          other.textContent = other.getAttribute("data-label");
+        });
+        th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
+        var ind = document.createElement("span");
+        ind.className = "sort-ind";
+        ind.textContent = sortDir === 1 ? "▲" : "▼";
+        th.appendChild(ind);
+
+        tableRows.sort(function (a, b) {
+          var va = a.comp[sortKey], vb = b.comp[sortKey];
+          if (va == null) va = sortDir === 1 ? Infinity : -Infinity;
+          if (vb == null) vb = sortDir === 1 ? Infinity : -Infinity;
+          if (typeof va === "string") return va.localeCompare(vb, "ja") * sortDir;
+          return (va - vb) * sortDir;
+        });
+        tableRows.forEach(function (r) { tbody.appendChild(r.tr); });
+      });
+    });
+
     document.getElementById("cal-table-section").style.display = "block";
   }
 

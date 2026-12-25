@@ -12,7 +12,7 @@ Kaggle は、機械学習モデルの性能を競い合うデータサイエン�
 対象となるコンペで上位に入賞するとメダルやランキングポイントが付与され、累積実績に応じて Expert・Master・Grandmaster などの称号を得られます。
 
 プラットフォーム側でユーザ管理、順位表、スコア計算の基盤が提供されているため、主催者は比較的手軽にコンペを開催でき、参加者も多くのコンペに挑戦しやすい利点があります。
-データ分析の普及に伴い認知度が高まり、登録ユーザ数は 2000 万人を超えています。
+データ分析や生成 AI の普及に伴い認知度が高まり、登録ユーザ数は 3000 万人を超えています。
 
 ## コンペはいつ開催されているか
 
@@ -25,7 +25,7 @@ Kaggle では常に複数のコンペが開催されています。
 
 ## 実行環境
 
-Kaggle では、ブラウザ上で Python や R を実行できる Code（Notebook）環境が提供されています。
+Kaggle では、ブラウザ上で Python を実行できる Code（Notebook）環境が提供されています（従来対応していた R 言語はサポート終了が告知され、Python 環境へ集約されています）。
 主要な機械学習ライブラリがあらかじめ導入されており、必要に応じてライブラリを追加することも可能です。
 週あたりの利用時間制限はあるものの、GPU や TPU も無料で利用できます。
 
@@ -66,11 +66,11 @@ Titanic などのチュートリアルコンペを終えたあと、実践的な
 ### Python・機械学習の基礎
 
 - [Python早見帳](https://chokkan.github.io/python/): 基礎的な文法から NumPy や Matplotlib まで扱う、プログラムと実行結果をセットにした学習教材。
-- [機械学習帳](https://chokkan.github.io/mlnote/): 機械学習の理論と Python 実装を学べる、東京工業大学情報理工学院の講義資料。
+- [機械学習帳](https://chokkan.github.io/mlnote/): 機械学習の理論と Python 実装を学べる、東京工業大学（現・東京科学大学）情報理工学院の講義資料。
 - [Kaggle「データクレンジング」講座](https://www.kaggle.com/learn/data-cleaning): 欠損値処理、スケーリング、日付や文字列の処理を扱う入門講座。
 - [Kaggle「Computer Vision」学習コース設置](https://www.kaggle.com/learn/computer-vision): 事前学習済みモデルを用いた画像分類モデルの作成方法を学ぶコース。
 - [Kaggle Learn新講座「AIに関する倫理」公開](https://www.kaggle.com/learn/intro-to-ai-ethics): 機械学習モデルのバイアスや公平性を扱う入門教材。
-- [「Papers with Code」とarXivの提携](https://medium.com/paperswithcode/papers-with-code-partners-with-arxiv-ecc362883167): arXiv 論文ページにコードタブが新設。
+- [「Papers with Code」とarXivの提携](https://medium.com/paperswithcode/papers-with-code-partners-with-arxiv-ecc362883167): arXiv 論文ページにコードタブを新設した提携発表（Papers with Code 本体は 2025 年 7 月に終了し、Hugging Face Papers へ移行）。
 
 ### 実践チュートリアル・動画講座
 
