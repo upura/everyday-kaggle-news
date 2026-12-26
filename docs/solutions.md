@@ -188,6 +188,14 @@
 
 <div id="competition-list">
 
+<div class="competition-entry" markdown="1" data-year="2026" data-datatype="other" data-platform="kaggle">
+<h3><a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra">Enveda CASMI 2026 - Molecule ID From Mass Spectra</a></h3>
+<span class="badge badge-year">2026</span> <span class="badge badge-datatype">Other</span> <span class="badge badge-platform">Kaggle</span>
+
+- [Kaggle のコンペ CASMI 2026 で「Trust your CV」ができずにメダルを逃した話](https://zenn.dev/marvelousu/articles/casmi-2026-trust-your-cv): 質量スペクトルから小分子の 2 次元化学構造を予測するコンペの参加録。Public LB を優先した提出選択により Private 0.375（1100 位前後）でメダルを逃し、未選択の CV 最良提出なら銀メダル圏の 0.388 に届いていた反省から「Trust your CV」の重要性を振り返っている。
+
+</div>
+
 <div class="competition-entry" markdown="1" data-year="2026" data-datatype="image" data-platform="kaggle">
 <h3><a href="https://www.kaggle.com/competitions/physionet-ecg-image-digitization">PhysioNet - Digitization of ECG Images</a></h3>
 <span class="badge badge-year">2026</span> <span class="badge badge-datatype">Image</span> <span class="badge badge-platform">Kaggle</span>

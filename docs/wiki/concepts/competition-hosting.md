@@ -15,6 +15,7 @@
 - 学会の開催支援制度のような外部の後ろ盾は、賞金や評価環境の費用だけでなく広報面でも効く。[LA-Bench 2025 の主催者インタビュー](https://kikaku.ai-gakkai.or.jp/article/interview-labench2025)は、学会経由の告知でドメイン外（AI 側）の参加者が増え、受賞者の顔ぶれも多様になったと述べている。
 - 論文化の流れは学会併設コンペに限らない。参加者どうしが対戦する形式のコミュニティコンペでは、試行錯誤の過程自体が対戦ログとして残るため、開催そのものが研究用データを生む副産物を持つ（[atmaCup #21 のプロンプト対戦ログを分析した ICLR 2026 ワークショップ論文](https://www.atma.co.jp/news/4d27cbb5-13a1-46d2-84cf-0d3544a3d99e)）。
 - プラットフォーム運営者側の視点（Solafune、Nishika、RecSys Challenge など）からは、個人情報や機密データの取り扱いへの懸念（Nishika）、有効だった審査や運営の手法の総括（RecSys Challenge）など、参加者目線では見えにくい運営特有の論点が語られる。
+- 評価の公平性を保つ運営側の対処も重要になっており、ハッカソンの採点基準や公開ノートブックの共有期限に加え、エージェントコンペで評価方法そのものを操作する提出を失格とする判断事例も報告されている（[Gemma 4 Developer Agent 失格報告](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/769860)）。
 - 評価設計やリーク対策は[性能評価と検証](./evaluation-validation.md)と表裏の関係にある。
 
 ## 資料
@@ -77,6 +78,7 @@
 
 ### 審査・運営ルールの設計
 
+- [Google - The Gemma 4 Developer Agent Competition：暫定 1 位チームを含む複数チームの失格報告](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/769860): コーディング能力を競う同コンペで、主催者レビューの結果、評価指標の最適化ではなく評価方法そのものを操作する挙動を含んでいたとして暫定 1 位チームを含む複数チームを失格とした公式報告。
 - [Announcing the Measuring Progress Toward AGI: Cognitive Abilities Hackathon Winners](https://www.kaggle.com/competitions/kaggle-measuring-agi/discussion/724918): ハッカソン形式コンペの受賞発表スレッド。審査基準に照らして受賞作の評価過程に一貫性がないとする問題提起があり、採点の配点が公開されないことや、生成 AI で量産された提出物を人手で審査しきれるのかという論点が議論された。
 - [Public Notebook Sharing Deadline: August 2](https://www.kaggle.com/competitions/pokemon-tcg-ai-battle/discussion/728935): 開催中のコンペで公開ノートブックの共有を締め切ると告知したスレッド。テストセットが全公開の最適化や対戦形式のコンペで、終盤の公開が順位を左右する問題への運営側の対処例。
 

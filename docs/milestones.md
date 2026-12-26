@@ -33,6 +33,7 @@ Kaggle の各称号（Grandmaster、Master、Expert）到達時の振り返り�
 
 ## Kaggle Master 振り返り
 
+- [Kaggle Masterになるまで](https://denden-seven.hatenablog.com/entry/2026/12/23/224850): 学生時代の SIGNATE から Kaggle に取り組み始め、Santa 2024 での本格復帰を経て、2026 年 10 月の「Kaggriculture」での 3 位の金メダル獲得により Competitions Master に到達するまでをメダルの流れに沿って振り返る記事（Kaggle Advent Calendar 2026 の 12 月 23 日分）。
 - [Kaggleに入門しました](https://note.com/ymg_aq/n/n78158f97704a): 参加開始から 5 か月で Image Matching Challenge 2025 の金メダルを獲得し、Master に到達するまでの取り組みを振り返る記事。
 - [KaggleMasterになるまでを振り返る](https://www.docswell.com/s/MatsuoInstitute/KEXNWQ-2024-08-23-135044): 松尾研究所での研究活動とコンペ参加を通じて Master に至るスライド資料。
 - [Kaggle ExpertからMasterまでの振り返り](https://shu421.hatenablog.jp/entry/2023/12/08/234232): Expert 到達から Master 昇格までに取り組んだ工夫と参加記。

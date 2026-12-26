@@ -7,7 +7,7 @@ AtCoder のヒューリスティックコンテスト（AHC）と技術的な親
 
 - Santa 系コンペは巡回セールスマン問題などの組合せ最適化が題材で、焼きなまし法やビームサーチなどのヒューリスティックと、混合整数計画などのソルバーの使い分けが軸になる。
 - HACK TO THE FUTURE のような企業主催コンテストでは、ニューラルネットワークを組み込んだヒューリスティックが優勝する例もある（[HTTF 2023 予選1位解法](https://engineering.dena.com/blog/2022/12/httf-2023-qual/)）。
-- AtCoder（特に AHC）での経験と練習がそのまま役立つ。入門には AtCoder Heuristic First-step の講義スライドや、焼きなまし法・ビーム探索の実装を C++ で学ぶ実践教材（[AHC はじめての実装教材](https://shun-pi-cp.github.io/ahc-hands-on-tutorials/?v=2)）が役立ち、レッドコーダーへのインタビュー記事も攻略の勘所を整理している。
+- AtCoder（特に AHC）での経験と練習がそのまま役立つ。入門には AtCoder Heuristic First-step の講義スライドや、焼きなまし法・ビーム探索の実装を C++ で学ぶ実践教材（[AHC はじめての実装教材](https://shun-pi-cp.github.io/ahc-hands-on-tutorials/?v=2)）が役立ち、レッドコーダーへのインタビュー記事も攻略の勘所を整理している。Santa コンペに限らず予測モデルの後処理における組合せ最適化やゲーム AI の教師データ生成など、一般のコンペでも競技プログラミングの数理最適化やヒューリスティックの知見が活きる場面がある（[競プロはKaggleの役に立つ](https://qiita.com/milkcoffee/items/3e43cc3beb3b0d2a2e1e)）。
 - 資料の半数近くを Optuna 関連が占める。「重要なハイパーパラメータから順に調整する」という Kaggler の経験則を実装した LightGBM Tuner のような統合が広く使われ、Happywhale コンペ優勝解法など実戦での活用例も蓄積している。
 - SAM（Sharpness-Aware Minimization）や AdaBelief など、汎用の最適化アルゴリズム研究がモデル学習の精度向上に直結する場面もある。
 - 機械学習コンペとは評価や提出の性質が異なり、探索の実装力と計算資源の使い方が効く。
@@ -20,6 +20,7 @@ AtCoder のヒューリスティックコンテスト（AHC）と技術的な親
 - [Kaggleスコアアップセミナー～数理最適化コンテスト Santa 編（2023/06/02）](https://www.docswell.com/s/fixstars/ZVV6JL-20230602)
 - [AtCoder Heuristic First-step Vol.1 講義スライド](https://speakerdeck.com/terryu16/atcoder-heuristic-first-step-vol-dot-1-jiang-yi-suraido)
 - [AHC (AtCoder Heuristic Contest) 攻略法をレッドコーダーにインタビュー](https://shindannin.hatenadiary.com/entry/2025/12/28/223052): レッドコーダー 4 人に取材したヒューリスティックコンペ攻略のインタビュー。
+- [競プロはKaggleの役に立つ](https://qiita.com/milkcoffee/items/3e43cc3beb3b0d2a2e1e): Santa コンペに限らず、予測モデルの出力に対する後処理としての組合せ最適化や、ヒューリスティックなゲーム AI を教師データに使う事例など、競技プログラミングの知見が活きた過去コンペを調査し整理した記事（Kaggle Advent Calendar 2026 の 22 日目）。
 - [AtCoderはKaggleの役に立つ](https://speakerdeck.com/chettub/di-3hui-guan-dong-kagglerhui-atcoderhakagglenoyi-nili-tu)
 - [ゲームで学ぶ探索アルゴリズム実践入門～木探索とメタヒューリスティクス](https://amzn.asia/d/4U4n6VD): ゲーム AI を題材にした探索アルゴリズムの入門書。
 - [数理最適化の入門用資料](https://speakerdeck.com/e869120/introduction-to-mathematical-optimization-5cdef842-50f6-4e46-ab2d-549cf85c1b81): 線形計画問題など基本的な問題と解き方を紹介する、競技プログラミング書籍著者による資料。

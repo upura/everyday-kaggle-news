@@ -8,7 +8,7 @@
 - 定跡は、分布シフトを意識した EDA（探索的データ分析）、多様なベースラインの迅速な構築、大量の特徴量生成、アンサンブルとスタッキング、疑似ラベルとシード平均、という流れで進む（[The Kaggle Grandmasters Playbook](https://developer.nvidia.com/blog/the-kaggle-grandmasters-playbook-7-battle-tested-modeling-techniques-for-tabular-data/)）。
 - 「高速な実験」と「慎重な検証」の両輪が GBDT（勾配ブースティング決定木）コンペの基本原則である。
 - この分野の起点は [XGBoost の原論文](https://dl.acm.org/doi/10.1145/2939672.2939785)（KDD 2016）で、LightGBM や CatBoost を含め現在の定跡はこの延長線上にある（2026 年の KDD Test of Time Award を受賞）。
-- GBDT の学習、推論、特徴量処理を GPU で高速化する手法（cuML でのスタッキング、RAPIDS FIL による推論高速化、GPUTreeSHAP、cuDF、XGBoost 3.0 の大規模データ対応など）は実務の定番手段として定着している。
+- GBDT の学習、推論、特徴量処理を GPU で高速化する手法（cuML でのスタッキング、RAPIDS FIL による推論高速化、GPUTreeSHAP、cuDF、XGBoost 3.0 の大規模データ対応、Apple Silicon 向けの [xgboost-metal](https://github.com/tabulai/xgboost-metal) など）は実務の定番手段として定着している。
 - データ処理基盤は pandas から Polars への移行が進んでおり、`pl.Expr` で変換処理を宣言的に管理する設計や cuDF・Polars on GPU による高速化も選択肢に加わっている。
 - 特徴量エンジニアリングの基本技法である Target Encoding は、スムージングや p 値ベースの改良、GPU（cuML）実装など継続的に改善されている。
 - 「深層学習 vs 決定木」は長年の論争テーマで、中規模の実データでは決定木系が依然優位という報告が多い（[深層学習VS決定木：テーブルデータ分析の未来](https://voice.pkshatech.com/n/n2f125daeb9da)）。
@@ -24,6 +24,7 @@
 - [Grandmaster Pro Tip: Winning First Place in a Kaggle Competition with Stacking Using cuML](https://developer.nvidia.com/blog/grandmaster-pro-tip-winning-first-place-in-a-kaggle-competition-with-stacking-using-cuml/): GPU（cuML）を使ったスタッキングで優勝した手法の解説。
 - [コンペで使える！？LightGBMで実装する３つの弱教師あり学習](https://tech-blog.abeja.asia/entry/lightgbm-weakly-supervised-learning-202309): 弱教師あり学習 3 設定の解き方と LightGBM 実装の紹介。
 - [LightGBM のランク学習における正規化の効果](https://zenn.dev/suk1yak1/articles/0ef5d77b84ac80): lambdarank_norm の効果を検証し、正規化が学習の安定性と精度に寄与すると報告する記事。
+- [xgboost-metal](https://github.com/tabulai/xgboost-metal): Apple Silicon の GPU（Metal）向けに Rust で実装された、XGBoost Python API 互換のドロップイン高速化ライブラリ。
 - [Train with Terabyte-Scale Datasets on a Single NVIDIA Grace Hopper Superchip Using XGBoost 3.0](https://developer.nvidia.com/blog/train-with-terabyte-scale-datasets-on-a-single-nvidia-grace-hopper-superchip-using-xgboost-3-0/): XGBoost 3.0 で GPU による大規模データ学習を行う手法の解説。
 - [LightGBMのパラメータ「extra_trees」の紹介記事](https://note.com/j26/n/n64d9c37167a6): 過学習を抑えるパラメータ extra_trees の解説。
 - [Python 3.10.0・CatBoost v1.0.0リリース](https://www.python.org/downloads/release/python-3100/): 両ライブラリの同時期リリースの紹介。

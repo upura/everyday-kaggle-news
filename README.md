@@ -5,7 +5,7 @@
 
 <div class="wkn-banner" markdown="1">
 毎週金曜配信のニュースレター **[Weekly Kaggle News](https://weeklykagglenews.substack.com/)** の掲載リンクをもとに毎週更新しています。
-最新の取り込みは **#366（2026-12-19）** です（[直近の更新を見る](#最近の更新) / [最新情報の確認](./docs/recent.md)）。
+最新の取り込みは **#367（2026-12-26）** です（[直近の更新を見る](#最近の更新) / [最新情報の確認](./docs/recent.md)）。
 </div>
 
 初めて訪れた方は、まず以下のページから目的に合う入口を選んでください。
@@ -67,11 +67,11 @@
 
 直近の更新の抜粋です（全履歴は[操作ログ](./docs/wiki/log.md)）。
 
+- 2026-12-26: Weekly Kaggle News #367 を取り込み。[Gemma 4 開発エージェントコンペの失格報告](./docs/wiki/concepts/competition-hosting.md)、[Anthropic の AI 研究開発セーフガード発表](./docs/wiki/concepts/nlp-llm-trends.md)、[金圏からの転落体験記](./docs/wiki/concepts/evaluation-validation.md)、[CASMI 2026 の参加録](./docs/solutions.md)、[競プロのコンペ活用整理](./docs/wiki/concepts/optimization.md)、[xgboost-metal](./docs/wiki/concepts/tabular.md)、[Kaggle Master 振り返り](./docs/milestones.md)、[AI との付き合い方振り返り](./docs/wiki/concepts/ai-agent.md)を追加
 - 2026-12-19: Weekly Kaggle News #366 を取り込み。[Kaggle Notebook の GPU 待ち時間報告と Kaggler 向け SRE 入門](./docs/wiki/concepts/environment.md)、[TensorFlow v2.22 リリースと方針転換](./docs/wiki/concepts/pytorch.md)、[PTCG AI Battle Challenge 公式サイト](./docs/wiki/concepts/agent-competition.md)、[画像モデルのバックボーン選定記事](./docs/wiki/concepts/image-recognition.md)を追加
 - 2026-12-12: Weekly Kaggle News #365 を取り込み。[Autofit](./docs/wiki/concepts/tabular.md)（[サービス・ツール](./docs/service.md)にも掲載）、[第 7 回関東 Kaggler 会、PFN オープンハウス資料、AI 評価 5 日間講座](./docs/events.md)、[RSNA 膝 MRI 金メダル、Gemma 4 開発エージェント銀メダル、ポケカコンペの振り返り記事](./docs/solutions.md)を追加
 - 2026-12-05: Weekly Kaggle News #364 を取り込み。[Everyday Kaggle News 運用記事](./docs/recent.md)、[TabPFN-4 関連 3 件](./docs/wiki/concepts/tabular.md)、[Claude Code チーム運用記事](./docs/wiki/concepts/ai-agent.md)、[KDD Cup 2026 優勝解法解説、Data Science Osaka Autumn 2026 参加報告、Gemma 4 開発エージェントコンペ関連](./docs/solutions.md)を追加
 - 2026-11-28: Weekly Kaggle News #363 を取り込み。[『AHC入門』](./docs/books.md)、[関西 Kaggler 会 2026#2 参加録](./docs/events.md)、[Gemma 4 ファインチューニングガイド](./docs/wiki/concepts/nlp-llm-trends.md)を追加
-- 2026-11-21: Weekly Kaggle News #362 を取り込み。[続・コミュニティコンペのススメ](./docs/wiki/concepts/competition-hosting.md)、[RSNA 膝 MRI コンペの振り返り・上位解法まとめ](./docs/solutions.md)を追加
 
 ## このサイトについて・更新フロー
 
