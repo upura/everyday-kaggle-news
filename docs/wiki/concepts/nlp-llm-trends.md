@@ -17,6 +17,7 @@ LLM や自然言語処理分野のモデル公開、日本語リソース、ラ�
 
 ### モデル・技術動向
 
+- [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research): Anthropic が最新モデルおよび次期 Opus モデルに対して AI 研究開発能力を制限するセーフガードを導入し、大規模言語モデルの事前学習研究などに関する作業を制限する方針を示した公式発表。
 - [Fine-tune Gemma 4 models - Gemma Docs](https://gemma.ai/tuning/): オープンウェイトモデル「Gemma 4」のファインチューニング向け公式ガイド。継続事前学習や LoRA などの手法、学習段階、GPU 予算に応じたベースチェックポイントの選び方を整理している。
 - [UltraBERT: Beyond the Limit of BERT Pre-Training](https://arxiv.org/abs/2610.15028): 分類と検索の両タスクで最良水準の性能を報告するアーキテクチャの提案論文。ModernBERT との比較を含めて事前学習の改善を論じている。
 - [EmbeddingGemma 2: an open, lightweight multimodal embedding model](https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/): Google が公開した軽量なオープンマルチモーダル埋め込みモデルの紹介。[Hugging Face](https://huggingface.co/google/embeddinggemma-2) でもモデルが公開されている。

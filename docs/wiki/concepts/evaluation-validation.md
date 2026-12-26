@@ -40,6 +40,7 @@
 
 ### バリデーション設計・CV
 
+- [金圏フィニッシュからの転落（Kaggle Advent Calendar 2026）](https://zenn.dev/yyama0/articles/50567d1bfc519d): RSNA コンペなどこれまで取り組んだ 3 つのコンペを題材に、Public で金メダル圏内にいながら最終順位が大きく悪化した事例と背景を振り返る体験記。
 - [Determining the K in K-fold cross-validation](https://arxiv.org/abs/2511.12698): 交差検証の分割数 K を慣習ではなく効用最大化を基準に決定する枠組みを提案した論文。
 - [shake-upを科学する](https://speakerdeck.com/rsakata/shake-upwoke-xue-suru): コンペ終了時の大きな順位変動の要因を、実体験とシミュレーションから考察する資料。
 - [今までにKaggleコンペで使ったLB Probing手法について](https://zenn.dev/bilzard/articles/lb-probing-technique): 提出スコアから評価データの情報を引き出す LB Probing の紹介。
